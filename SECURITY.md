@@ -5,7 +5,13 @@
 | Versión | Recibe correcciones |
 | --- | --- |
 | La última publicada | Sí |
-| Anteriores | No. La aplicación se actualiza sola al tener conexión (RF-12). |
+| Anteriores | No. Con conexión, Inicio ofrece «Actualizar»; nunca se actualiza en medio de una sesión (RF-12, ADR-0005). |
+
+## Defensas
+
+- El registro vive solo en IndexedDB del dispositivo; la app no hace peticiones con datos (RNF-04). Todos los E2E fallan si sale una petición fuera del origen.
+- CSP estricta `'self'`, HSTS, `nosniff`, `Referrer-Policy: no-referrer`, `COOP` y `Permissions-Policy`. La fuente única es `web/seguridad.ts`: genera `dist/_headers`, una `<meta>` de respaldo y las cabeceras del preview, y un E2E comprueba las tres.
+- El hosting que se elija tiene que servir esas cabeceras y solo HTTPS (RNF-05).
 
 ## Cómo reportar una vulnerabilidad
 

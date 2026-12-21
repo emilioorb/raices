@@ -1,11 +1,29 @@
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
+
+import { archivoDeCabeceras, CABECERAS, CSP_EN_META } from './seguridad.ts';
+
+/* Solo en el build: en desarrollo Vite inyecta scripts en línea que la CSP bloquearía. */
+function seguridadDelBuild(): Plugin {
+  return {
+    name: 'raices-seguridad',
+    apply: 'build',
+    transformIndexHtml: () => [
+      { tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: CSP_EN_META }, injectTo: 'head-prepend' },
+    ],
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: '_headers', source: archivoDeCabeceras() });
+    },
+  };
+}
 
 export default defineConfig({
   resolve: { tsconfigPaths: true },
+  preview: { headers: { ...CABECERAS } },
   plugins: [
     react(),
+    seguridadDelBuild(),
     VitePWA({
       registerType: 'prompt',
       manifest: {

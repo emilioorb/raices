@@ -1,5 +1,27 @@
 # Tareas
 
+## T4 · CSP y cabeceras de seguridad (cerrada)
+
+Meta: el hallazgo medio de `security-auditor` en T3. CSP estricta (`'self'`), HSTS, `nosniff`, `Referrer-Policy`, `COOP` y `Permissions-Policy` que deje `fullscreen` y `window-management` a la propia app (RNF-04, RNF-05, ARCHITECTURE.md).
+No es meta: elegir el hosting (SRS, sección 12).
+Parada: `check:task` y `test:e2e` en verde; un E2E que lee las cabeceras, la `<meta>` y el `_headers`, y otro que prueba que la CSP bloquea una conexión a otro origen; ningún E2E con errores de consola ni violaciones de CSP.
+Evidencia: salida de los dos comandos.
+Escala: si la CSP obliga a `'unsafe-inline'` o `'unsafe-eval'`, pare y avise.
+
+Decidido:
+
+- Una sola fuente, `web/seguridad.ts`: de ahí salen `dist/_headers` (formato de Netlify y Cloudflare Pages, los dos gratuitos), una `<meta>` de respaldo solo en el build y las cabeceras de `vite preview`. Si el hosting elegido usa otro formato, se traduce el mismo objeto.
+- La `<meta>` no lleva `frame-ancestors` ni `upgrade-insecure-requests`: el navegador las ignora ahí. Por eso la cabecera del hosting sigue haciendo falta.
+
+Hecho:
+
+- `web/seguridad.ts`, el plugin `raices-seguridad` en `vite.config.ts` y las cabeceras de `vite preview`. Sin `'unsafe-inline'` ni `'unsafe-eval'`: el build no tiene scripts ni estilos en línea.
+- El fixture de E2E ahora falla también ante errores de consola o violaciones de CSP. `e2e/seguridad.spec.ts` lee las cabeceras, la `<meta>` y el `_headers`, y prueba que un `fetch` a otro origen queda bloqueado.
+- `check:task` en verde (62 unitarias) y `test:e2e` 48 de 48. Sin cambios de pantalla: `verify` no aplica.
+- SECURITY.md: sección «Defensas» y corregido que la app «se actualiza sola» (ADR-0005).
+
+Pendiente para cuando se elija el hosting: confirmar que sirve `_headers` (o traducirlo) y que fuerza HTTPS.
+
 ## T3 · Sesión de hoy (cerrada)
 
 Meta: RF-01, criterios 1 a 5, con RN-01, RN-02 y RN-11. Quien conduce elige el grupo y empieza: el sistema arma la sesión con Bienvenida, Calentamiento, Actividad central y Cierre, y el dominio que le toca a ese grupo según su última sesión. Si cierra la app y vuelve el mismo día, se le ofrece seguir donde quedó.
