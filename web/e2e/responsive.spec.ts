@@ -135,7 +135,10 @@ for (const [ancho, alto, dpr] of TAMANOS) {
         expect(medida.controlesCortados, 'controles cortados por el borde').toEqual([]);
         expect(medida.anchoDelContenido, 'contenido de más de 1440 px').toBeLessThanOrEqual(1440);
         if (medida.principalAbajo !== null) expect(medida.principalAbajo, 'acción principal fuera de la vista').toBeLessThanOrEqual(0);
-        expect(medida.barraTapaElFoco, 'la barra fija tapa lo que recibe el foco (WCAG 2.4.11)').toBe(false);
+        /* El alto de la barra se mide con ResizeObserver, que avisa después de pintar. */
+        await expect
+          .poll(async () => (await medir(page)).barraTapaElFoco, { message: 'la barra fija tapa lo que recibe el foco (WCAG 2.4.11)' })
+          .toBe(false);
 
         for (const esquema of ESQUEMAS) {
           await page.emulateMedia({ colorScheme: esquema });
