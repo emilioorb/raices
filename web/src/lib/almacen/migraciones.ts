@@ -12,6 +12,12 @@ function migrarA1(base: Base) {
   sesiones.createIndex('por-grupo', 'grupoId');
 }
 
+/* En v1 ningún código escribía en `sesiones`: su forma nueva (`dia`, `dominio`, `terminadaEn`) no pide convertir nada. */
+function migrarA2(base: Base) {
+  base.createObjectStore('sesion-en-curso');
+}
+
 export function migrar(base: Base, versionAnterior: number) {
   if (versionAnterior < 1) migrarA1(base);
+  if (versionAnterior < 2) migrarA2(base);
 }

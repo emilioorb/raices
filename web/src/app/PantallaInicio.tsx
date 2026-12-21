@@ -5,12 +5,38 @@ import logoOscuro from '@/assets/marca/logo-oscuro.svg';
 import { useGrupos } from '@/features/grupos/consultas';
 import { mensajeDeError } from '@/features/grupos/mensajes';
 import { PrimerGrupo } from '@/features/grupos/PrimerGrupo';
+import { useSesionEnCurso } from '@/features/sesion/consultas';
+import { EmpezarSesion } from '@/features/sesion/EmpezarSesion';
+import { mensajeDeErrorDeSesion } from '@/features/sesion/mensajes';
+import { SesionSinTerminar } from '@/features/sesion/SesionSinTerminar';
 
 import { AvisoVersionNueva } from './actualizacion/AvisoVersionNueva';
 
-export function PantallaInicio() {
+function Contenido() {
   const grupos = useGrupos();
+  const sesion = useSesionEnCurso();
 
+  if (grupos.isPending || sesion.isPending) return <p>Cargando…</p>;
+  if (grupos.isError || sesion.isError) {
+    return <p role="alert">No se pudieron abrir los datos de este dispositivo. Recargue la página.</p>;
+  }
+  if (!grupos.data.ok) return <p role="alert">{mensajeDeError(grupos.data.error)}</p>;
+  if (!sesion.data.ok) return <p role="alert">{mensajeDeErrorDeSesion(sesion.data.error)}</p>;
+
+  if (sesion.data.valor !== null) return <SesionSinTerminar sesion={sesion.data.valor} />;
+  if (grupos.data.valor.length === 0) return <PrimerGrupo />;
+
+  return (
+    <>
+      <EmpezarSesion grupos={grupos.data.valor} />
+      <Link to="/grupos" className="boton boton--contorno">
+        Gestionar grupos
+      </Link>
+    </>
+  );
+}
+
+export function PantallaInicio() {
   return (
     <main className="pagina inicio">
       <h1 className="inicio__marca">
@@ -20,28 +46,8 @@ export function PantallaInicio() {
         </picture>
       </h1>
       <p className="inicio__descripcion">Programa de estimulación cognitiva inspirado en los principios de la CST.</p>
-
       <AvisoVersionNueva />
-
-      {grupos.isPending && <p>Cargando…</p>}
-      {grupos.isError && <p role="alert">No se pudieron abrir los datos de este dispositivo. Recargue la página.</p>}
-      {grupos.data?.ok === false && <p role="alert">{mensajeDeError(grupos.data.error)}</p>}
-      {grupos.data?.ok === true &&
-        (grupos.data.valor.length === 0 ? (
-          <PrimerGrupo />
-        ) : (
-          <section className="tarjeta" aria-labelledby="titulo-grupos">
-            <h2 id="titulo-grupos">Grupos del centro</h2>
-            <ul className="lista-simple">
-              {grupos.data.valor.map((grupo) => (
-                <li key={grupo.id}>{grupo.nombre}</li>
-              ))}
-            </ul>
-            <Link to="/grupos" className="boton boton--contorno">
-              Gestionar grupos
-            </Link>
-          </section>
-        ))}
+      <Contenido />
     </main>
   );
 }

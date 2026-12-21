@@ -22,4 +22,9 @@ describe('validarNombre (RF-01, criterio 6)', () => {
   it('distingue nombres que solo cambian por una tilde', () => {
     expect(validarNombre('Rio', ['Río']).ok).toBe(true);
   });
+
+  it('quita caracteres invisibles para que dos nombres iguales a la vista no convivan', () => {
+    expect(validarNombre('Lu\u200Bnes\u202E', [])).toEqual({ ok: true, valor: 'Lunes' });
+    expect(validarNombre('Lu\u200Bnes', ['Lunes'])).toEqual({ ok: false, error: 'repetido' });
+  });
 });

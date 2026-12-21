@@ -12,6 +12,11 @@ export function clasificarError(error: unknown): ErrorDeAlmacen {
   return 'inesperado';
 }
 
+/* Solo el nombre, nunca el mensaje ni el objeto: pueden describir datos del registro. Esto no se conecta a la red (RNF-04). */
+function nombreDelError(error: unknown): string {
+  return error instanceof Error ? error.name : 'desconocido';
+}
+
 export async function enElAlmacen<T, E>(
   operacion: () => Promise<Resultado<T, E>>,
 ): Promise<Resultado<T, E | ErrorDeAlmacen>> {
@@ -19,7 +24,7 @@ export async function enElAlmacen<T, E>(
     return await operacion();
   } catch (error: unknown) {
     const clase = clasificarError(error);
-    if (clase === 'inesperado') console.error(error);
+    if (clase === 'inesperado') console.error('Raíces: error inesperado en el almacén', nombreDelError(error));
     return fallo(clase);
   }
 }

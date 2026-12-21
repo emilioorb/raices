@@ -15,6 +15,7 @@ interface Props {
 export function FormularioNombre({ etiqueta, accion, valorInicial = '', error, ocupado, onGuardar, onCancelar }: Props) {
   const idCampo = useId();
   const idError = useId();
+  const idAyuda = useId();
   const campo = useRef<HTMLInputElement>(null);
 
   const [nombre, setNombre] = useState(valorInicial);
@@ -30,6 +31,9 @@ export function FormularioNombre({ etiqueta, accion, valorInicial = '', error, o
     <form className="formulario" onSubmit={(evento) => void guardar(evento)} noValidate>
       <div className="campo">
         <label htmlFor={idCampo}>{etiqueta}</label>
+        <p id={idAyuda} className="texto-secundario">
+          Ej.: Grupo de la mañana. No use nombres de personas.
+        </p>
         <input
           ref={campo}
           id={idCampo}
@@ -42,7 +46,7 @@ export function FormularioNombre({ etiqueta, accion, valorInicial = '', error, o
           autoComplete="off"
           enterKeyHint="done"
           aria-invalid={error !== null}
-          aria-describedby={error === null ? undefined : idError}
+          aria-describedby={error === null ? idAyuda : `${idAyuda} ${idError}`}
         />
         {error !== null && (
           <p id={idError} className="campo__error">

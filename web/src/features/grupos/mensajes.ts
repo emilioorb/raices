@@ -11,6 +11,8 @@ export function mensajeDeError(error: ErrorAlCrear | ErrorAlRenombrar | ErrorAlQ
       return 'Ya hay un grupo con ese nombre. Use otro.';
     case 'no-existe':
       return 'Ese grupo ya no está en este dispositivo.';
+    case 'tiene-sesion-en-curso':
+      return 'Este grupo tiene una sesión empezada. Termínela o descártela antes de quitarlo.';
     case 'tiene-sesiones':
       return 'Este grupo tiene sesiones registradas y no se puede quitar.';
     case 'datos-danados':

@@ -47,7 +47,7 @@ export function useQuitarGrupo() {
   const obtenerBase = useObtenerBase();
   const refrescar = useAlTerminarRefrescarGrupos();
   return useMutation({
-    mutationFn: (id: string) => enElAlmacen(async () => quitarGrupo(await obtenerBase(), id)),
+    mutationFn: (id: string) => enElAlmacen(async () => quitarGrupo(await obtenerBase(), id, new Date())),
     onSuccess: refrescar,
   });
 }
