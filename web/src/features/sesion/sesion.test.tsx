@@ -27,7 +27,7 @@ describe('Sesión de hoy en pantalla', () => {
     await usuario.click(await screen.findByRole('button', { name: 'Empezar sesión con Lunes' }));
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Bienvenida' })).toBeInTheDocument();
-    expect(screen.getByText('Lunes, Baúl')).toBeInTheDocument();
+    expect(screen.getByText(/Lunes, Baúl\./)).toBeInTheDocument();
     for (const bloque of ['Calentamiento', 'Actividad central', 'Cierre']) {
       await usuario.click(screen.getByRole('button', { name: 'Siguiente' }));
       expect(await screen.findByRole('heading', { level: 1, name: bloque })).toBeInTheDocument();
@@ -70,7 +70,7 @@ describe('Sesión de hoy en pantalla', () => {
 
     await router.navigate({ to: '/' });
     await usuario.click(await screen.findByRole('button', { name: 'Empezar sesión con Lunes' }));
-    expect(await screen.findByText('Lunes, Palabras')).toBeInTheDocument();
+    expect(await screen.findByText(/Lunes, Palabras\./)).toBeInTheDocument();
   });
 
   it('descartar la sesión sin terminar vuelve a ofrecer los grupos', async () => {
@@ -101,7 +101,7 @@ describe('Sesión de hoy en pantalla', () => {
 
     await router.navigate({ to: '/' });
     await usuario.click(await screen.findByRole('button', { name: 'Empezar sesión con Lunes' }));
-    expect(await screen.findByText('Lunes, Baúl')).toBeInTheDocument();
+    expect(await screen.findByText(/Lunes, Baúl\./)).toBeInTheDocument();
   });
 
   it('RF-02, criterio 4: en la primera pantalla, retroceder deja la sesión donde está', async () => {
@@ -165,5 +165,18 @@ describe('Sesión de hoy en pantalla', () => {
     await usuario.keyboard('{Enter}');
     expect(await within(proyeccion).findByText('Calentamiento')).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'Proyección' })).toBeInTheDocument();
+  });
+
+  it('mientras se confirma terminar o descartar, no se puede proyectar: el clicker quedaría sin efecto', async () => {
+    const usuario = userEvent.setup();
+    await conGrupos('Lunes');
+    await usuario.click(await screen.findByRole('button', { name: 'Empezar sesión con Lunes' }));
+    await screen.findByRole('heading', { level: 1, name: 'Bienvenida' });
+
+    await usuario.click(screen.getByRole('button', { name: 'Terminar sesión' }));
+
+    expect(screen.getByRole('button', { name: 'Proyectar' })).toBeDisabled();
+    await usuario.click(screen.getByRole('button', { name: 'Cancelar' }));
+    expect(screen.getByRole('button', { name: 'Proyectar' })).toBeEnabled();
   });
 });

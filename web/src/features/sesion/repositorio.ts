@@ -5,8 +5,8 @@ import { esGrupoGuardado } from '@/lib/almacen/validar';
 import { diaEnCostaRica } from '@/lib/fecha';
 import { exito, fallo, type Resultado } from '@/lib/resultado';
 
-import { moverBloque } from './bloques';
-import { dominioQueToca } from './dominios';
+import { type Dominio, dominioQueToca } from './dominios';
+import { avanzar, INICIO, type Paso, type Posicion, type PreguntasPorBloque } from './recorrido';
 import {
   leerSesionEnCurso,
   leerSesionTerminada,
@@ -29,8 +29,8 @@ const CLAVE = CLAVE_DE_LA_SESION_EN_CURSO;
 function vigente(leida: unknown, grupo: GrupoGuardado | undefined, ahora: Date): SesionEnCurso | null {
   const enCurso = leerSesionEnCurso(leida);
   if (enCurso === null || grupo === undefined || enCurso.dia !== diaEnCostaRica(ahora)) return null;
-  const { grupoId, dia, dominio, bloque } = enCurso;
-  return { grupoId, grupoNombre: grupo.nombre, dia, dominio, bloque };
+  const { grupoId, dia, dominio, bloque, pregunta, peldano } = enCurso;
+  return { grupoId, grupoNombre: grupo.nombre, dia, dominio, bloque, pregunta, peldano };
 }
 
 interface AlmacenDeGrupos {
@@ -86,17 +86,22 @@ export function empezarSesion(base: BaseRaices, grupoId: string, ahora: Date): P
       grupoId,
       dia: diaEnCostaRica(ahora),
       dominio: dominioQueToca(ultimoDominio(validas)),
-      bloque: 0,
+      ...INICIO,
       empezadaEn: ahora.toISOString(),
     };
     await tx.objectStore('sesion-en-curso').put(enCurso, CLAVE);
     await tx.done;
-    const { dia, dominio, bloque } = enCurso;
-    return exito({ grupoId, grupoNombre: grupo.nombre, dia, dominio, bloque });
+    const { dia, dominio, bloque, pregunta, peldano } = enCurso;
+    return exito({ grupoId, grupoNombre: grupo.nombre, dia, dominio, bloque, pregunta, peldano });
   });
 }
 
-export function cambiarDeBloque(base: BaseRaices, paso: -1 | 1): Promise<Resultado<number, ErrorDeSesion>> {
+/** Mueve la sesión un paso (RF-02, RF-03) y devuelve dónde quedó. */
+export function moverSesion(
+  base: BaseRaices,
+  paso: Paso,
+  preguntasDe: (dominio: Dominio) => PreguntasPorBloque,
+): Promise<Resultado<Posicion, ErrorDeSesion>> {
   return enElAlmacen(async () => {
     const tx = base.transaction('sesion-en-curso', 'readwrite');
     const enCurso = leerSesionEnCurso(await tx.store.get(CLAVE));
@@ -104,10 +109,10 @@ export function cambiarDeBloque(base: BaseRaices, paso: -1 | 1): Promise<Resulta
       await tx.done;
       return fallo('sin-sesion-en-curso');
     }
-    const bloque = moverBloque(enCurso.bloque, paso);
-    await tx.store.put({ ...enCurso, bloque }, CLAVE);
+    const posicion = avanzar(enCurso, paso, preguntasDe(enCurso.dominio));
+    await tx.store.put({ ...enCurso, ...posicion }, CLAVE);
     await tx.done;
-    return exito(bloque);
+    return exito(posicion);
   });
 }
 

@@ -4,12 +4,20 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import type { BaseRaices } from '@/lib/almacen/base';
 import { abrirBaseDePrueba } from '@/test/base-de-prueba';
 
-import { cambiarDeBloque, descartarSesion, empezarSesion, obtenerSesionEnCurso, terminarSesion } from './repositorio';
+import type { Paso } from './recorrido';
+import { descartarSesion, empezarSesion, moverSesion, obtenerSesionEnCurso, terminarSesion } from './repositorio';
 
 /* 9:30 a. m. y 2:00 p. m. del 5 de enero de 2027 en Costa Rica (UTC−6). */
 const MANANA = new Date('2027-01-05T15:30:00.000Z');
 const TARDE = new Date('2027-01-05T20:00:00.000Z');
 const OTRO_DIA = new Date('2027-01-06T15:30:00.000Z');
+
+const SIN_PREGUNTAS = () => () => 0;
+const SIGUIENTE: Paso = { tipo: 'siguiente' };
+
+function cambiarDeBloque(base: BaseRaices) {
+  return moverSesion(base, SIGUIENTE, SIN_PREGUNTAS);
+}
 
 let base: BaseRaices;
 
@@ -41,7 +49,7 @@ describe('sesión de hoy', () => {
 
     expect(sesion).toEqual({
       ok: true,
-      valor: { grupoId: lunes, grupoNombre: 'Lunes', dia: '2027-01-05', dominio: 'baul', bloque: 0 },
+      valor: { grupoId: lunes, grupoNombre: 'Lunes', dia: '2027-01-05', dominio: 'baul', bloque: 0, pregunta: 0, peldano: 1 },
     });
   });
 
@@ -77,8 +85,8 @@ describe('sesión de hoy', () => {
   it('RF-01, criterio 4: el mismo día se ofrece seguir en el bloque donde quedó', async () => {
     const lunes = await grupo('Lunes');
     await empezarSesion(base, lunes, MANANA);
-    await cambiarDeBloque(base, 1);
-    await cambiarDeBloque(base, 1);
+    await cambiarDeBloque(base);
+    await cambiarDeBloque(base);
 
     const enCurso = await obtenerSesionEnCurso(base, TARDE);
     expect(enCurso.ok && enCurso.valor?.bloque).toBe(2);
@@ -105,7 +113,7 @@ describe('sesión de hoy', () => {
     const lunes = await grupo('Lunes');
     const martes = await grupo('Martes');
     await empezarSesion(base, lunes, MANANA);
-    await cambiarDeBloque(base, 1);
+    await cambiarDeBloque(base);
 
     expect(await empezarSesion(base, martes, TARDE)).toEqual({ ok: false, error: 'ya-hay-sesion-en-curso' });
     const enCurso = await obtenerSesionEnCurso(base, TARDE);
@@ -154,5 +162,44 @@ describe('sesión de hoy', () => {
     sinTipos.close();
 
     expect(await empezarSesion(base, 'roto', MANANA)).toEqual({ ok: false, error: 'grupo-no-existe' });
+  });
+
+  it('una sesión guardada antes de RF-03, sin pregunta ni peldaño, se sigue en la pregunta 0 y el peldaño 1', async () => {
+    const lunes = await grupo('Lunes');
+    await base.put(
+      'sesion-en-curso',
+      { grupoId: lunes, dia: '2027-01-05', dominio: 'baul', bloque: 2, empezadaEn: MANANA.toISOString() },
+      'actual',
+    );
+
+    const enCurso = await obtenerSesionEnCurso(base, TARDE);
+    expect(enCurso.ok && enCurso.valor).toMatchObject({ bloque: 2, pregunta: 0, peldano: 1 });
+  });
+
+  it('una pregunta o un peldaño dañados no pierden la sesión: se sigue en la pregunta 0 y el peldaño 1', async () => {
+    const lunes = await grupo('Lunes');
+    const sinTipos = await openDB(base.name);
+    for (const [pregunta, peldano] of [[-1, 7], [1e308, 0], ['2', null]]) {
+      await sinTipos.put(
+        'sesion-en-curso',
+        { grupoId: lunes, dia: '2027-01-05', dominio: 'baul', bloque: 2, empezadaEn: MANANA.toISOString(), pregunta, peldano },
+        'actual',
+      );
+
+      const enCurso = await obtenerSesionEnCurso(base, TARDE);
+      expect(enCurso.ok && enCurso.valor).toMatchObject({ grupoId: lunes, bloque: 2, pregunta: 0, peldano: 1 });
+    }
+    sinTipos.close();
+  });
+
+  it('guarda la pregunta y el peldaño, y se retoman al volver (RF-01 c4 con RF-03)', async () => {
+    const lunes = await grupo('Lunes');
+    await empezarSesion(base, lunes, MANANA);
+    const dosPreguntasEnLaActividad = () => (bloque: number) => (bloque === 2 ? 2 : 0);
+    for (const paso of [SIGUIENTE, SIGUIENTE, SIGUIENTE]) await moverSesion(base, paso, dosPreguntasEnLaActividad);
+    await moverSesion(base, { tipo: 'apoyo', apoyo: 'pista' }, dosPreguntasEnLaActividad);
+
+    const enCurso = await obtenerSesionEnCurso(base, TARDE);
+    expect(enCurso.ok && enCurso.valor).toMatchObject({ bloque: 2, pregunta: 0, peldano: 2 });
   });
 });

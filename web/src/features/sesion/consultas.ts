@@ -3,10 +3,12 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useObtenerBase } from '@/lib/almacen/contexto';
 import { enElAlmacen } from '@/lib/almacen/errores';
 
+import { preguntasDe } from './contenido-de-la-sesion';
+import type { Paso } from './recorrido';
 import {
-  cambiarDeBloque,
   descartarSesion,
   empezarSesion,
+  moverSesion,
   obtenerSesionEnCurso,
   terminarSesion,
 } from './repositorio';
@@ -35,11 +37,11 @@ export function useEmpezarSesion() {
   });
 }
 
-export function useCambiarDeBloque() {
+export function useMoverSesion() {
   const obtenerBase = useObtenerBase();
   const refrescar = useRefrescarSesion();
   return useMutation({
-    mutationFn: (paso: -1 | 1) => enElAlmacen(async () => cambiarDeBloque(await obtenerBase(), paso)),
+    mutationFn: (paso: Paso) => enElAlmacen(async () => moverSesion(await obtenerBase(), paso, preguntasDe)),
     onSuccess: refrescar,
   });
 }

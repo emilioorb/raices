@@ -39,15 +39,19 @@ function Contenido() {
 export function PantallaInicio() {
   return (
     <main className="pagina inicio">
-      <h1 className="inicio__marca">
-        <picture>
-          <source srcSet={logoOscuro} media="(prefers-color-scheme: dark)" />
-          <img src={logo} alt="Raíces" width={629} height={313} />
-        </picture>
-      </h1>
-      <p className="inicio__descripcion">Programa de estimulación cognitiva inspirado en los principios de la CST.</p>
-      <AvisoVersionNueva />
-      <Contenido />
+      <div className="inicio__cabecera">
+        <h1 className="inicio__marca">
+          <picture>
+            <source srcSet={logoOscuro} media="(prefers-color-scheme: dark)" />
+            <img src={logo} alt="Raíces" width={445} height={129} />
+          </picture>
+        </h1>
+        <p className="inicio__descripcion">Programa de estimulación cognitiva inspirado en los principios de la CST.</p>
+      </div>
+      <div className="inicio__contenido">
+        <AvisoVersionNueva />
+        <Contenido />
+      </div>
     </main>
   );
 }

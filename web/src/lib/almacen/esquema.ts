@@ -20,11 +20,14 @@ export interface SesionGuardada {
   terminadaEn: string;
 }
 
+/** `pregunta` y `peldano` llegaron con RF-03 sin cambiar el almacén: si faltan, se leen como 0 y 1. */
 export interface SesionEnCursoGuardada {
   grupoId: string;
   dia: string;
   dominio: string;
   bloque: number;
+  pregunta?: number;
+  peldano?: number;
   empezadaEn: string;
 }
 

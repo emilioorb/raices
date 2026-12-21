@@ -1,14 +1,14 @@
-import { type RefObject, useEffect, useRef } from 'react';
+import { type ReactNode, type RefObject, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 
 import { pedirPantallaCompleta, salirDePantallaCompleta, useEnPantallaCompleta } from '@/lib/pantalla-completa';
 
-import type { Bloque } from '../bloques';
-
 import './proyeccion.css';
 
 interface Props {
-  readonly bloque: Bloque;
+  /** Lo que ve el grupo; cambia de `idDePantalla` en cada pantalla o peldaño, para aparecer con un fundido. */
+  readonly pantalla: ReactNode;
+  readonly idDePantalla: string;
   readonly sinPantallaCompleta: boolean;
   readonly onSinPantallaCompleta: () => void;
   readonly onCerrar: () => void;
@@ -29,7 +29,7 @@ function useRestoInerte(capa: RefObject<HTMLDivElement | null>): void {
 }
 
 /** El lienzo de 1920 × 1080 que ve el grupo (DESIGN.md, «Proyección»). Nada de quien conduce entra aquí. */
-export function Proyeccion({ bloque, sinPantallaCompleta, onSinPantallaCompleta, onCerrar }: Props) {
+export function Proyeccion({ pantalla, idDePantalla, sinPantallaCompleta, onSinPantallaCompleta, onCerrar }: Props) {
   const enPantallaCompleta = useEnPantallaCompleta();
   const capa = useRef<HTMLDivElement>(null);
   const volver = useRef<HTMLButtonElement>(null);
@@ -63,13 +63,8 @@ export function Proyeccion({ bloque, sinPantallaCompleta, onSinPantallaCompleta,
 
   return createPortal(
     <div ref={capa} className="proyeccion" role="region" aria-label="Proyección" tabIndex={-1}>
-      <div className="proyeccion__lienzo">
-        <div className="proyeccion__segura">
-          <div className="proyeccion__tilde" aria-hidden="true" />
-          <p key={bloque.id} className="proyeccion__titulo">
-            {bloque.nombre}
-          </p>
-        </div>
+      <div key={idDePantalla} className="proyeccion__lienzo">
+        {pantalla}
       </div>
       {!enPantallaCompleta && (
         <div className="proyeccion__barra" role="group" aria-label="Controles de la proyección">
