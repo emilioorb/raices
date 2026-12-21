@@ -1,10 +1,14 @@
 import { Link } from '@tanstack/react-router';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+
+import { pedirPantallaCompleta } from '@/lib/pantalla-completa';
 
 import { BLOQUES, bloqueEn, ULTIMO_BLOQUE } from './bloques';
 import { useCambiarDeBloque, useDescartarSesion, useSesionEnCurso, useTerminarSesion } from './consultas';
 import { dominioQueToca, NOMBRE_DEL_DOMINIO } from './dominios';
 import { mensajeDeErrorDeSesion } from './mensajes';
+import { Proyeccion } from './proyeccion/Proyeccion';
+import { type AccionDeTecla, useTeclasDeProyeccion } from './proyeccion/teclas';
 import type { SesionEnCurso } from './sesion';
 
 type Confirmacion = 'terminar' | 'descartar' | null;
@@ -21,9 +25,32 @@ function ConducirSesion({ sesion, onFinal }: { sesion: SesionEnCurso; onFinal: (
   const dominioActual = NOMBRE_DEL_DOMINIO[sesion.dominio];
   const dominioSiguiente = NOMBRE_DEL_DOMINIO[dominioQueToca(sesion.dominio)];
 
+  const [proyectando, setProyectando] = useState(false);
+  const [sinPantallaCompleta, setSinPantallaCompleta] = useState(false);
+
+  /* Síncrono, no del render: un clicker que rebota manda dos teclas antes de que React vuelva a pintar. */
+  const moviendo = useRef(false);
+
   async function mover(paso: -1 | 1) {
-    const resultado = await cambiar.mutateAsync(paso);
-    setError(resultado.ok ? null : mensajeDeErrorDeSesion(resultado.error));
+    const enElBorde = paso === -1 ? sesion.bloque === 0 : esElUltimo;
+    if (enElBorde || moviendo.current) return;
+    moviendo.current = true;
+    try {
+      const resultado = await cambiar.mutateAsync(paso);
+      setError(resultado.ok ? null : mensajeDeErrorDeSesion(resultado.error));
+    } finally {
+      moviendo.current = false;
+    }
+  }
+
+  useTeclasDeProyeccion(confirmando === null, (accion: AccionDeTecla) => {
+    void mover(accion === 'siguiente' ? 1 : -1);
+  });
+
+  async function proyectar() {
+    setSinPantallaCompleta(false);
+    setProyectando(true);
+    setSinPantallaCompleta(!(await pedirPantallaCompleta()));
   }
 
   async function confirmar() {
@@ -46,8 +73,26 @@ function ConducirSesion({ sesion, onFinal }: { sesion: SesionEnCurso; onFinal: (
         Bloque {sesion.bloque + 1} de {BLOQUES.length}, {bloque.minutos} minutos.
       </p>
 
+      {proyectando && (
+        <Proyeccion
+          bloque={bloque}
+          sinPantallaCompleta={sinPantallaCompleta}
+          onSinPantallaCompleta={() => {
+            setSinPantallaCompleta(true);
+          }}
+          onCerrar={() => {
+            setProyectando(false);
+          }}
+        />
+      )}
+
       {confirmando === null ? (
         <>
+          <div>
+            <button type="button" className="boton boton--contorno" onClick={() => void proyectar()}>
+              Proyectar
+            </button>
+          </div>
           <div className="formulario__acciones">
             <button
               type="button"
