@@ -5,8 +5,9 @@
 | Lenguaje | TypeScript 6.0, modo estricto | Estándar TS de Arclo. No 7.x: typescript-eslint 8 admite hasta < 6.1 (ADR-0002) |
 | Interfaz | React 19 | Estándar REA de Arclo |
 | Empaquetador | Vite 8 | Estándar EST-2 para web; `resolve.tsconfigPaths` resuelve `@/` |
+| Rutas | TanStack Router 1, rutas en código | ADR-0004: dos ventanas, volver donde quedó e imprimibles |
 | Sin conexión e instalación | vite-plugin-pwa 2 (Workbox) | RF-12 |
-| Datos | IndexedDB en el dispositivo | RNF-04, RN-10 (ADR-0001). La librería de acceso está por decidir (tasks/todo.md) |
+| Datos | IndexedDB en el dispositivo | RNF-04, RN-10 (ADR-0001). idb 8 (ADR-0003) |
 | Pruebas unitarias y de componente | Vitest 5, jsdom, Testing Library | Estándar PRU |
 | Pruebas de punta a punta | Playwright 1.66 y axe | RNF-06 (Chrome y Edge, 1920 × 1080 y 360 px), RNF-09 (WCAG 2.2 AA) |
 | Lint | ESLint 10, typescript-eslint `strictTypeChecked` | Estándar TS de Arclo |

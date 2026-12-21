@@ -38,7 +38,7 @@ Sigue:
 
 1. Hecho: primer commit y repositorio en GitHub.
 2. Hecho el 2026-12-20: `docs/zonas.md` y ADR-0002 revisados con contexto nuevo; ADR-0002 aceptado.
-3. Antes del ciclo 1 (2027-01-05), con ADR cada una: la librería de IndexedDB, el router si hace falta y cuándo se aplica una actualización de la PWA.
+3. Propuestos el 2026-12-20: ADR-0003 (idb), ADR-0004 (TanStack Router) y ADR-0005 (actualización fuera de la sesión). Revisados con contexto nuevo y corregidos (migraciones con `if`, una sola ventana abre IndexedDB, `onNeedReload` en cada ventana, `basepath`). Se aceptan al empezar el ciclo 1 (2027-01-05), tras la primera prueba en código.
 4. Hecho el 2026-12-20: iconos de 192 y 180 px (PR #11).
 5. `scripts/` como workspace cuando entre la revisión del contenido antes de publicar (RF-06 c4, RF-13 c6, RF-14 c6, RF-16 c5, RF-17 c7).
 
