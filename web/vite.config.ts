@@ -14,9 +14,10 @@ export default defineConfig({
         description: 'Programa de estimulación cognitiva inspirado en los principios de la CST.',
         lang: 'es-CR',
         display: 'standalone',
-        theme_color: '#1b4154',
-        background_color: '#f8fbfc',
+        theme_color: '#ffffff',
+        background_color: '#ffffff',
         icons: [
+          { src: 'icons/app-icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icons/app-icon-512.png', sizes: '512x512', type: 'image/png' },
           { src: 'icons/app-icon-512.svg', sizes: 'any', type: 'image/svg+xml' },
         ],
