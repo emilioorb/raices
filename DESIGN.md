@@ -223,7 +223,7 @@ El manual (página 12) pone la palabra clave en `#f15b30`. Eso da 3,22:1 y viola
 
 ### Daltonismo y significado
 
-Medido con Machado 2009 a severidad 1,0: el naranja `#f15b30` y el azul `#1b4154` siguen distinguiéndose por tono, pero en protán su contraste baja a 2,30. Los estados entre sí casi no se distinguen (éxito contra error en deután: 1,07). Por eso:
+Medido con las matrices de Machado, Oliveira y Fernandes (2009) a severidad 1,0 y diferencia en OKLab [C1]: el naranja `#f15b30` y el azul `#1b4154` siguen distinguiéndose por tono, pero en protán su contraste baja a 2,30. Los estados entre sí casi no se distinguen (éxito contra error en deután: 1,07). Por eso:
 
 - **Nada se distingue solo por color** (RNF-08). Un estado lleva ícono y palabra; la palabra clave lleva peso 700 y la tilde; una opción se distingue por su número y su nombre.
 - **Nunca azul con verde ni azul con morado** como pareja de significado: éxito `#08795e` contra info `#196aaf` da 1,05.
@@ -239,12 +239,19 @@ Bitter para todo el texto; Caprasimo solo en el logotipo. Las fuentes (OFL-1.1) 
 
 ### Por qué tan grande
 
-Bitter Bold tiene altura de x de 0,534 em. Para leer cómodo, la x tiene que ocupar 0,35° o más del campo visual desde la última silla. Con una imagen de proyector de 2,0 m de ancho (1,04 mm por px):
+Bitter Bold tiene altura de x de 0,534 em (medida en el archivo de la fuente, `tools/docs-word/fonts`).
+
+- **La literatura:** para vista normal, la velocidad de lectura es máxima desde una altura de x de unos 0,2° (el «tamaño crítico de letra») hasta 2° [L1]. En personas mayores y con baja visión el tamaño crítico sube [L2].
+- **La meta de Raíces: 0,35° desde la última silla.** Es un margen de diseño sobre el 0,2° de vista normal, no una cifra de la literatura; se confirma en el salón con el grupo (RNF-07).
+
+Con una imagen de proyector de 2,0 m de ancho (1,04 mm por px; supuesto hasta medir el salón):
 
 | Tamaño | Altura de x | A 6 m | A 8 m |
 |---|---|---|---|
-| 72 px (el del manual) | 40 mm | 0,38° | 0,29°, no alcanza |
+| 72 px (el del manual) | 40 mm | 0,38° | 0,29°: pasa el 0,2° de vista normal, no la meta |
 | **96 px** | 53 mm | 0,51° | **0,38°** |
+
+Ángulo = `atan(altura de x / distancia)`.
 
 Una TV de 65″ (0,745 mm por px) con 96 px solo cumple hasta unos 6,2 m. La distancia real y el tamaño de la imagen se miden en el salón (pendiente, ver al final).
 
@@ -363,7 +370,7 @@ Borde de 1 px `ui-borde-tarjeta`, radio de 8 px, foto 16:9 a sangre y relleno de
 | Radios | 0, 4 px (botones y campos) y 8 px (tarjetas y paneles). Nada más redondo |
 | Espaciado | 4, 8, 12, 16, 24, 32, 48, 64 y 96 px. Más espacio entre grupos que dentro de ellos |
 | Botón de la escalera y «Siguiente» | 64 px de alto, 160 px de ancho como mínimo (200 px «Siguiente»), relleno lateral de 24 px, texto de 18 px en 700, separados 12 px |
-| Área de toque mínima | 48 × 48 px con 8 px de separación (WCAG 2.5.8 pide 24 px; aquí se pide el doble) |
+| Área de toque mínima | 48 × 48 px con 8 px de separación. WCAG 2.5.8 (AA) pide 24 px y 2.5.5 (AAA), 44 px [A2]; aquí se pasa el AAA |
 | Campo | 48 px de alto, borde `ui-borde-campo`, etiqueta siempre visible encima |
 
 Estados obligatorios en cada vista: cargando, vacío (dice qué va ahí y ofrece crearlo), error (dice qué pasó y ofrece reintentar) y sin conexión.
@@ -374,21 +381,28 @@ Cada pantalla de quien conduce funciona completa en cada dispositivo; no hay fun
 
 ### Cada dispositivo, con sus trampas
 
-El tamaño en px CSS no es la resolución del aparato: Windows escala la pantalla (125 % y 150 % son los valores de fábrica en laptops), las TV hacen overscan y una pantalla duplicada baja a la resolución del aparato más pobre. Se prueba en px CSS reales, con su `devicePixelRatio`.
+El tamaño en px CSS no es la resolución del aparato:
+
+- **Windows escala la pantalla.** En pantallas de 1080 líneas ofrece 100, 125 y 150 % [D1]; 1920 × 1080 a 125 % deja 1536 × 864 px CSS y a 150 %, 1280 × 720 (cálculo: resolución ÷ escala).
+- **Las TV recortan los bordes** (overscan) y no hay una cifra estándar. SMPTE ST 2046-1 fija la zona segura de acción en el 93 % y la de títulos en el 90 % del ancho y del alto, o sea 3,5 % y 5 % por lado [D2].
+- **En modo duplicado** Windows busca una resolución común a la laptop y al proyector; si el proyector no informa bien sus modos, cae a 1024 × 768 [D3][D4].
+- **Los navegadores de TV** reportan viewports chicos con `devicePixelRatio` alto, distinto en cada aparato [D5].
+
+Se prueba en px CSS reales, con su `devicePixelRatio`, y en la app se leen `innerWidth`, `innerHeight` y `devicePixelRatio` en tiempo de ejecución, nunca se suponen.
 
 | Dispositivo | Resolución del aparato | Px CSS que llegan al navegador | Trampa | Regla |
 |---|---|---|---|---|
-| **Laptop de quien conduce** | 1366 × 768 · 1920 × 1080 · 1920 × 1200 | 1366 × 768 (DPR 1) · **1536 × 864** (125 %) · **1280 × 720** (150 %) · 1536 × 960 | En 1366 × 768 con la barra del navegador y la de tareas quedan unos **657 px de alto**; a 150 % quedan unos 600 | Desde 1024 px de ancho, dos columnas que caben en 600 px de alto sin scroll de página: la escalera y «Siguiente» siempre visibles; solo las notas hacen scroll dentro de su panel |
+| **Laptop de quien conduce** | 1366 × 768 · 1920 × 1080 · 1920 × 1200 | 1366 × 768 (DPR 1) · **1536 × 864** (125 %) · **1280 × 720** (150 %) · 1536 × 960 | En 1366 × 768 con la barra del navegador y la de tareas quedan unos **657 px de alto** (estimado: se mide `innerHeight` en el equipo del centro); a 150 %, unos 600 | Desde 1024 px de ancho, dos columnas que caben en 600 px de alto sin scroll de página: la escalera y «Siguiente» siempre visibles; solo las notas hacen scroll dentro de su panel |
 | **Escritorio** | 1920 × 1080 · 2560 × 1440 · 2560 × 1080 (21:9) | 1920 × 1080 · 2560 × 1440 o 1707 × 960 (150 %) · 2560 × 1080 | En pantallas anchas la interfaz se estira y las notas pasan de 60 caracteres por línea | Contenido con `max-width: 1440px` centrado; las notas nunca más de 60 caracteres por línea; la miniatura de la proyección crece hasta 16:9 de 960 px y no más |
-| **Televisor** con laptop por HDMI | 1920 × 1080 · **3840 × 2160** | 1920 × 1080 (DPR 1) · 1920 × 1080 (DPR 2) o 3840 × 2160 (DPR 1) | **Overscan:** muchas TV recortan del 2,5 al 5 % de cada borde. A DPR 1 en 4K, el lienzo crece hasta 3840 px | El lienzo de 1920 × 1080 se escala por `--u`, así 4K se ve igual pero más nítido; la zona segura del 5 % absorbe el overscan; fotos servidas a 2× (hasta 1412 × 1944 en la columna de la foto) para que no se pixelen en 4K |
-| **Televisor con navegador** (modo de una pantalla) | 1920 × 1080 o 3840 × 2160 | Casi siempre **960 × 540** (DPR 2) o 1280 × 720 (DPR 1,5) | El navegador de la TV reporta un viewport chico; se maneja con control remoto (flechas y OK) y no siempre tiene pantalla completa | El lienzo se escala igual a cualquier viewport 16:9. Todo se alcanza con flechas y Enter; el foco es visible a 3 m (`outline` de 6 px en proyección). Si la TV no es Chrome o Edge (RNF-06), se avisa en «Preparar proyección» |
-| **Proyector** | **1280 × 800 (WXGA, 16:10)** · 1024 × 768 (XGA, 4:3) · 1920 × 1080 · 800 × 600 (SVGA, viejo) | Los mismos, a DPR 1 | 16:10 y 4:3 no son 16:9; **en duplicado** Windows baja la laptop a la resolución del proyector; el keystone deforma y suaviza los bordes; el blanco y el contraste bajan con la luz del salón | El lienzo 16:9 se centra con franjas de `proj-fondo` (en 1280 × 800 sobra una franja de 40 px arriba y abajo; en 1024 × 768, de 96 px). **Prueba mínima: 800 × 600**, donde el lienzo mide 800 × 450 y la pregunta 40 px reales: legible solo de cerca, y por eso «Preparar proyección» avisa si la salida mide menos de 1024 px de ancho. En modo duplicado la interfaz de quien conduce también cabe en 1024 × 768 |
+| **Televisor** con laptop por HDMI | 1920 × 1080 · **3840 × 2160** | 1920 × 1080 (DPR 1) · 1920 × 1080 (DPR 2) o 3840 × 2160 (DPR 1) | **Overscan** sin cifra fija; la zona segura de títulos es el 5 % por lado [D2]. A DPR 1 en 4K, el lienzo crece hasta 3840 px | El lienzo de 1920 × 1080 se escala por `--u`, así 4K se ve igual pero más nítido; la zona segura del 5 % absorbe el overscan; fotos servidas a 2× (hasta 1412 × 1944 en la columna de la foto) para que no se pixelen en 4K |
+| **Televisor con navegador** (modo de una pantalla) | 1920 × 1080 o 3840 × 2160 | Reportado **960 × 540** con DPR 2 en Android TV, en HD, 4K y 8K; otros aparatos reportan DPR 4 [D5]. Son reportes de desarrolladores, no documentación oficial | El viewport es chico y cambia por aparato; se maneja con control remoto (flechas y OK) y no siempre tiene pantalla completa | El lienzo se escala igual a cualquier viewport 16:9. Todo se alcanza con flechas y Enter; el foco es visible a 3 m (`outline` de 6 px en proyección). Si la TV no es Chrome o Edge (RNF-06), se avisa en «Preparar proyección» |
+| **Proyector** | **1280 × 800 (WXGA, 16:10)**, el más común en aulas · 1024 × 768 (XGA, 4:3), todavía extendido · 1920 × 1080, en aumento · 800 × 600 (SVGA), el que XGA reemplazó [D6][D7] | Los mismos, a DPR 1 | 16:10 y 4:3 no son 16:9; **en duplicado** Windows pone las dos pantallas en una resolución común [D3]; la imagen se escala si la salida no coincide con la resolución nativa [D6]; la luz del salón baja el contraste | El lienzo 16:9 se centra con franjas de `proj-fondo` (en 1280 × 800 sobra una franja de 40 px arriba y abajo; en 1024 × 768, de 96 px). **Prueba mínima: 800 × 600**, donde el lienzo mide 800 × 450 y la pregunta 40 px reales: legible solo de cerca, y por eso «Preparar proyección» avisa si la salida mide menos de 1024 px de ancho. En modo duplicado la interfaz de quien conduce también cabe en 1024 × 768 |
 | **Tableta** de quien conduce | 768 × 1024 · 800 × 1280 · 1024 × 1366 | Vertical y horizontal | Táctil sin hover; el teclado en pantalla tapa la mitad al escribir en el registro | Una columna por debajo de 1024 px; «Guardar» se reposiciona sobre el teclado con `visualViewport` |
 | **Teléfono** (respaldo de quien conduce) | 360 × 640 y 640 × 360 | DPR 2 a 3 | En horizontal quedan 360 px de alto | En alto < 500 px, la barra de la escalera se reduce a una fila de íconos con etiqueta y las notas pasan a un panel que se abre |
 
 ### Tamaños que se prueban
 
-Cada uno en Playwright, con el `deviceScaleFactor` indicado:
+Cada uno en Playwright, con el `deviceScaleFactor` indicado. Los de proyector salen de [D6][D7], los de laptop de [D1] y los de TV con navegador de [D5]:
 
 | Superficie | Viewports (px CSS × DPR) |
 |---|---|
@@ -412,15 +426,15 @@ Antes de empezar, un paso **«Preparar proyección»** decide el modo. Se hace f
 
 **Dos pantallas** (laptop conectada a la TV en modo extendido):
 
-1. Si existen `window.getScreenDetails` y `screen.isExtended`, el botón «Usar la TV como segunda pantalla» pide el permiso `window-management` (Window Management API, Chrome y Edge desde la versión 100, solo con HTTPS).
+1. Si existen `window.getScreenDetails` y `screen.isExtended`, el botón «Usar la TV como segunda pantalla» pide el permiso `window-management` (Window Management API, Chrome desde la versión 100, solo con HTTPS) [W1][W2][W3]. Es un borrador del W3C: se vuelve a verificar antes del ciclo 1. En Edge se prueba en el equipo del centro.
 2. La TV es la pantalla con `isInternal === false`. Si hay más de dos, quien conduce la elige por su nombre.
 3. «Empezar», en un solo clic: la ventana actual pasa a pantalla completa en la TV (`requestFullscreen({ screen: tv })`) y muestra solo la proyección; en el mismo clic se abre la ventana de quien conduce en la laptop (`window.open('/conducir', 'raices-conducir', …)`) con las notas y los botones.
-4. Las dos ventanas se hablan por `BroadcastChannel('raices-sesion')`. La de quien conduce es la dueña del estado (pantalla y peldaño) y lo guarda en IndexedDB; la proyección solo pinta lo que recibe y reenvía las teclas que le lleguen.
+4. Las dos ventanas se hablan por `BroadcastChannel('raices-sesion')` [W4]. La de quien conduce es la dueña del estado (pantalla y peldaño) y lo guarda en IndexedDB; la proyección solo pinta lo que recibe y reenvía las teclas que le lleguen.
 5. Si la TV se desconecta a mitad de sesión (`screenschange`), la sesión pasa a una pantalla sin perder el peldaño.
 
 **Una pantalla:** si el permiso se niega, `window.open` devuelve `null`, falta la API o la pantalla está duplicada. La ventana actual pasa a pantalla completa y las notas son una capa sobre la proyección que se abre y se cierra con un botón o con la tecla N, sin cambiar de pantalla ni de peldaño. Con la pantalla duplicada, el paso previo avisa que el grupo verá las notas.
 
-No se usa la Presentation API (experimental, pensada para Cast).
+No se usa la Presentation API: es experimental y abre un selector pensado para Cast [W5].
 
 ### Pantalla completa (RF-02)
 
@@ -440,7 +454,7 @@ No se usa la Presentation API (experimental, pensada para Cast).
 
 - Son los únicos atajos. Espacio y Enter no actúan como «Siguiente» cuando el foco está en un control o un campo.
 - Algunos clickers mandan B, «.» o F5: B y «.» se ignoran; F5 recarga, y por eso el estado vive en IndexedDB y la sesión se retoma en el mismo peldaño.
-- **Sin gestos de deslizar para avanzar:** un roce accidental cambiaría de pantalla frente al grupo (WCAG 2.5.7).
+- **Sin gestos de deslizar para avanzar:** un roce accidental cambiaría de pantalla frente al grupo, y todo arrastre necesita una alternativa de un toque (WCAG 2.5.7) [A3].
 
 ### Táctil
 
@@ -452,9 +466,11 @@ No se usa la Presentation API (experimental, pensada para Cast).
 
 ### PWA (RF-12)
 
-- Manifest con `display: "standalone"`; la pantalla completa la da la Fullscreen API, no el manifest. `theme_color` y `background_color` en `#1b4154`, y un solo `<meta name="theme-color">`.
-- `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">`. Nunca `user-scalable=no` ni `maximum-scale=1`.
-- `registerType: 'prompt'`: si hay versión nueva durante una sesión, el aviso espera. «Hay una versión nueva · Actualizar» aparece solo en Inicio o al terminar la sesión.
+- Manifest con `display: "standalone"`; la pantalla completa la da la Fullscreen API, no el manifest [P1].
+- `theme-color` uno por esquema, del color de arriba de la página: `#ffffff` en claro y `#071116` en oscuro, con `media="(prefers-color-scheme: …)"`, más `<meta name="color-scheme" content="light dark">`. Con el interruptor manual, el tag se actualiza desde JavaScript. `theme_color` y `background_color` del manifest, `#ffffff` (`mobile-native`, §10).
+- `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">`: el teclado de Android achica el viewport y «Guardar» queda visible. Nunca `user-scalable=no` ni `maximum-scale=1` (`mobile-native`, regla 4).
+- `html { -webkit-text-size-adjust: 100%; }`, para que el texto no se agrande solo al girar la tableta (`mobile-native`, base).
+- `registerType: 'prompt'` [P2]: si hay versión nueva durante una sesión, el aviso espera. «Hay una versión nueva · Actualizar» aparece solo en Inicio o al terminar la sesión.
 - El precache incluye fotos, sonidos y fuentes; si un archivo pasa de 2 MiB se ajusta `maximumFileSizeToCacheInBytes`.
 - Al primer registro se pide `navigator.storage.persist()`, para que el navegador no borre IndexedDB.
 
@@ -552,6 +568,63 @@ Una pantalla no está terminada hasta pasar esto:
 - Más de un botón primario a la vez, ni tarjetas dentro de tarjetas.
 - Información que solo existe en audio, solo en texto o solo en color.
 - Corregir un recuerdo, o dirigir una pregunta de dato a una persona en pantalla.
+
+## Referencias
+
+Cada regla de este documento sale de una de estas fuentes o de una medición; lo que es supuesto lo dice en su lugar.
+
+### Skills aplicadas
+
+Cada una se invocó con la herramienta Skill y se aplicó al SRS y a `raices.md`. Lo que se descartó de cada una, y por qué:
+
+| Skill | Dónde se aplica | Qué se descartó |
+|---|---|---|
+| `cognitive-load-analyser` | Tres elementos en proyección, peldaños que se suman, una decisión a la vez | El efecto sin meta: aquí no se construyen esquemas |
+| `dual-coding-designer` | Foto real en cada pregunta, nombre junto a la imagen, nota junto al botón | — |
+| `explicit-instruction-sequence-builder` | Formación en 4 sesiones | Reparto 20/30/40 del tiempo, preguntar por sorpresa y votar con el pulgar |
+| `worked-example-fading-designer` | Guion con «Por qué», retiro de apoyos | Variar problemas para transferir lo aprendido |
+| `retrieval-practice-generator` | Orden libre → pista → reconocimiento; sin repaso en el Cierre | Espaciado calculado |
+| `hinge-question-designer` | Pregunta bisagra para voluntarios; opciones sin trampa | Su uso con las personas mayores |
+| `feedback-quality-analyser` | Sin veredicto en pantalla; devolución al voluntario en tres partes | Notas y rúbricas |
+| `udl-lesson-auditor` | Varias formas de participar, opciones «1» y «2», nada solo en audio o texto | — |
+| `language-demand-analyser` | Largo de la pregunta, vocabulario, notas con estructura fija | — |
+| `copywriting` | Voz de botones, errores y avisos | Copy de mercadeo |
+| `color-expert` | Tokens, contrastes medidos, daltonismo | — |
+| `accessibility` | Foco, áreas de toque, teclado, WCAG 2.2 | — |
+| `mobile-native` | Táctil, viewport, `theme-color`, `dvh`, impresión en tableta | — |
+| `impeccable` | Estrategia «contenida»: neutros y un acento | Tipografía fluida |
+| `frontend-design:frontend-design` | Sin mayúsculas espaciadas, sin «→» ni «·» | Elegir otras fuentes: la marca ya las fija |
+| `anti-ui-slop` | Un acento, una escala de radios, estados obligatorios | Herramientas de generación de imagen |
+| `emil-design-eng` | Duraciones, `ease-out`, `:active`, sin animación con teclado | Muelles, arrastre, aparición escalonada |
+| `apple-design` | Interletrado por tamaño, fundido con movimiento reducido | Translucidez y blur (RNF-12) |
+
+### Mediciones
+
+- **Contrastes:** fórmula de luminancia relativa de WCAG 2.x [A1] sobre los hex de `brand-identity/raices/kit/A/tokens/tokens.css`, calculados con Python. Coinciden con las cifras del manual (17,0; 7,4; 10,9 y 4,7).
+- **Altura de x de Bitter:** leída del archivo de la fuente en `tools/docs-word/fonts`.
+
+### Fuentes externas
+
+- [L1] Legge, G. E. y Bigelow, C. A. (2011). «Does print size matter for reading? A review of findings from vision science and typography». *Journal of Vision*, 11(5):8. https://pmc.ncbi.nlm.nih.gov/articles/PMC3428264
+- [L2] Legge, G. E. (2016). «Reading digital with low vision». *Visible Language*, 50(2). https://legge.dl8.umn.edu/sites/legge.psych.umn.edu/files/2020-08/Legge%202016%20Reading%20with%20Digital%20Low%20Vision.pdf
+- [C1] Machado, G. M., Oliveira, M. M. y Fernandes, L. A. F. (2009). «A physiologically-based model for simulation of color vision deficiency». *IEEE TVCG*, 15(6).
+- [A1] W3C. *WCAG 2.2*, criterios 1.4.3 y 1.4.6 (contraste) y 1.4.11 (contraste de componentes). https://www.w3.org/TR/WCAG22/
+- [A2] W3C. *WCAG 2.2*, criterios 2.5.8 y 2.5.5 (tamaño del objetivo). https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+- [A3] W3C. *WCAG 2.2*, criterio 2.5.7 (movimientos de arrastre). https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html
+- [D1] Microsoft. «High DPI and Windows 8.1» y «DPI-related APIs and registry settings». https://technet.microsoft.com/library/dn528848.aspx · https://technet.microsoft.com/library/dn528846(v=win.10)
+- [D2] SMPTE ST 2046-1:2009, *Safe Areas for Widescreen Image Display*. https://pub.smpte.org/doc/st2046-1/20091123-pub/st2046-1-2009.pdf
+- [D3] Microsoft. «High DPI projection and multi-monitor configurations». https://technet.microsoft.com/library/dn528845(v=win.10)
+- [D4] BCIT. «Problem with duplicate/clone display projector output». https://kb.bcit.ca/student/problem-with-duplicate-clone-display-projector-output-2316/
+- [D5] Ionic Forum. «Android TV Webview resolution seems to be 1/2 HD (960x540), for all devices». https://forum.ionicframework.com/t/android-tv-webview-resolution-seems-to-be-1-2-hd-960x540-for-all-devices-hd-4k-8k/246839 · Android Developers, «Support different screens in web apps». https://developer.android.com/guide/webapps/targeting
+- [D6] ViewSonic. «Projector Resolution Guide». https://www.viewsonic.com/library/business/choosing-the-right-projector-resolution-for-your-needs/
+- [D7] Projector Central. «Education Projectors Buyer's Guide: Resolution». https://www.projectorcentral.com/classroom_projector_buyers_guide_resolution.htm · Epson, «Projector guide: resolution». https://epson.com/projector-guide-how-to-buy-a-projector-resolution
+- [W1] W3C. *Window Management* (borrador de trabajo). https://www.w3.org/TR/window-management/
+- [W2] Chrome for Developers. «Manage several displays with the Window Management API». https://developer.chrome.com/docs/capabilities/web-apis/window-management
+- [W3] MDN. «Using the Window Management API». https://developer.mozilla.org/en-US/docs/Web/API/Window_Management_API/Using
+- [W4] MDN. «Broadcast Channel API». https://developer.mozilla.org/en-US/docs/Web/API/Broadcast_Channel_API
+- [W5] MDN. «Presentation API». https://developer.mozilla.org/en-US/docs/Web/API/Presentation_API
+- [P1] MDN. «Web app manifest: display». https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/display
+- [P2] Vite PWA. «Prompt for update». https://vite-pwa-org.netlify.app/guide/prompt-for-update.html
 
 ## Pendiente
 
