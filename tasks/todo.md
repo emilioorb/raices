@@ -28,7 +28,7 @@ Decidido:
 
 No funcionó:
 
-- jsdom 31 y 30 piden Node 24.15 o más nuevo; esta máquina tiene 24.13. Se fijó jsdom 29.1.1. Al subir Node, se puede subir jsdom.
+- jsdom 31 y 30 pedían Node 24.15 o más nuevo y esta máquina tenía 24.13. Resuelto el 2026-12-20: Node 26.15.1 LTS y jsdom 31.3.0.
 
 Pendiente de vigilar:
 
