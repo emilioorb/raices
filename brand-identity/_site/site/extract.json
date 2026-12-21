@@ -1,0 +1,516 @@
+{
+  "schema": "brand-identity/extract@1",
+  "url": "https://corajeyesperanza.org/",
+  "requestedUrl": "https://corajeyesperanza.org/",
+  "extractedAt": "2026-12-05T01:07:08.374Z",
+  "rolesAreProposal": true,
+  "note": "Roles are a proposal measured from the rendered page. Confirm them with the user (fix by editing \"roles\"), then set \"rolesConfirmed\": true.",
+  "strategy": "tokens",
+  "roles": {
+    "background": "#ffffff",
+    "surface": "#bbbbbb",
+    "text": "#000000",
+    "primary": "#f15a24",
+    "onPrimary": "#ffffff",
+    "link": "#f15a24"
+  },
+  "roleDetails": {
+    "background": {
+      "hex": "#ffffff",
+      "confidence": 0.74,
+      "level": "medium",
+      "method": "largest painted background area",
+      "elements": 11,
+      "share": 0.47,
+      "alternatives": [
+        {
+          "hex": "#bbbbbb",
+          "share": 0.33,
+          "elements": 1
+        },
+        {
+          "hex": "#2e4254",
+          "share": 0.18,
+          "elements": 3
+        },
+        {
+          "hex": "#f15a24",
+          "share": 0.01,
+          "elements": 7
+        }
+      ]
+    },
+    "surface": {
+      "hex": "#bbbbbb",
+      "confidence": 0.71,
+      "level": "medium",
+      "method": "second neutral background close to the page background",
+      "elements": 1,
+      "share": 0.33,
+      "alternatives": []
+    },
+    "text": {
+      "hex": "#000000",
+      "confidence": 0.79,
+      "level": "high",
+      "method": "body copy on the page ground (chars x size x contrast)",
+      "elements": 4,
+      "share": 1,
+      "alternatives": []
+    },
+    "primary": {
+      "hex": "#f15a24",
+      "confidence": 0.71,
+      "level": "medium",
+      "method": "button-like elements (area, above-the-fold x3)",
+      "elements": 1,
+      "share": 1,
+      "corroboration": [],
+      "alternatives": []
+    },
+    "onPrimary": {
+      "hex": "#ffffff",
+      "confidence": 0.5,
+      "level": "medium",
+      "method": "text painted on #f15a24",
+      "elements": 1,
+      "share": 0.52,
+      "alternatives": [
+        {
+          "hex": "#69727d",
+          "share": 0.47,
+          "elements": 2
+        },
+        {
+          "hex": "#333333",
+          "share": 0.01,
+          "elements": 1
+        }
+      ]
+    },
+    "link": {
+      "hex": "#f15a24",
+      "confidence": 0.71,
+      "level": "medium",
+      "method": "links inside body copy",
+      "elements": 1,
+      "share": 1,
+      "alternatives": []
+    }
+  },
+  "extraRoles": {
+    "heading": "#f15a24"
+  },
+  "missingRoles": [
+    "surfaceAlt",
+    "border",
+    "textMuted",
+    "accent",
+    "onAccent",
+    "focus",
+    "success",
+    "warning",
+    "danger",
+    "info"
+  ],
+  "confirm": [
+    "onPrimary #ffffff (medium, text painted on #f15a24)"
+  ],
+  "notes": [
+    "site has no dark scheme; dark previews recolour the light page with the palette's dark roles"
+  ],
+  "contrast": {
+    "text/background": 21,
+    "link/background": 3.37,
+    "onPrimary/primary": 3.37,
+    "primary/background": 3.37
+  },
+  "palette": [
+    {
+      "hex": "#ffffff",
+      "oklch": "oklch(100.0% 0.000 90)",
+      "score": 143.26,
+      "areaShare": 0.4742,
+      "uses": {
+        "bg": 1622981,
+        "text": 361,
+        "border": 0,
+        "svg": 0,
+        "gradient": 0
+      },
+      "elements": 11,
+      "roles": [
+        "background",
+        "onPrimary"
+      ]
+    },
+    {
+      "hex": "#bbbbbb",
+      "oklch": "oklch(79.2% 0.000 90)",
+      "score": 85.94,
+      "areaShare": 0.3254,
+      "uses": {
+        "bg": 1113840,
+        "text": 0,
+        "border": 0,
+        "svg": 0,
+        "gradient": 0
+      },
+      "elements": 1,
+      "roles": [
+        "surface"
+      ]
+    },
+    {
+      "hex": "#2e4254",
+      "oklch": "oklch(37.0% 0.040 246)",
+      "score": 48.09,
+      "areaShare": 0.1781,
+      "uses": {
+        "bg": 609593,
+        "text": 21,
+        "border": 0,
+        "svg": 0,
+        "gradient": 0
+      },
+      "elements": 3,
+      "roles": []
+    },
+    {
+      "hex": "#000000",
+      "oklch": "oklch(0.0% 0.000 0)",
+      "score": 46.75,
+      "areaShare": 0.0097,
+      "uses": {
+        "bg": 33218,
+        "text": 884,
+        "border": 0,
+        "svg": 0,
+        "gradient": 0
+      },
+      "elements": 7,
+      "roles": [
+        "text"
+      ]
+    },
+    {
+      "hex": "#f15a24",
+      "oklch": "oklch(66.1% 0.196 38)",
+      "score": 7.94,
+      "areaShare": 0.0126,
+      "uses": {
+        "bg": 43249,
+        "text": 92,
+        "border": 0,
+        "svg": 0,
+        "gradient": 0
+      },
+      "elements": 7,
+      "roles": [
+        "link",
+        "primary"
+      ]
+    },
+    {
+      "hex": "#69727d",
+      "oklch": "oklch(54.8% 0.020 253)",
+      "score": 1.33,
+      "areaShare": 0,
+      "uses": {
+        "bg": 0,
+        "text": 27,
+        "border": 0,
+        "svg": 0,
+        "gradient": 0
+      },
+      "elements": 2,
+      "roles": []
+    }
+  ],
+  "tokens": {
+    "count": 13,
+    "used": 13,
+    "items": {
+      "--wp--preset--color--vivid-cyan-blue": {
+        "value": "#0693e3",
+        "hex": "#0693e3",
+        "alpha": 1,
+        "usedAs": {
+          "text": 1,
+          "background": 1,
+          "border": 1
+        },
+        "roles": []
+      },
+      "--wp--preset--color--vivid-purple": {
+        "value": "#9b51e0",
+        "hex": "#9b51e0",
+        "alpha": 1,
+        "usedAs": {
+          "text": 1,
+          "background": 1,
+          "border": 1
+        },
+        "roles": []
+      },
+      "--wp--preset--color--pale-cyan-blue": {
+        "value": "#8ed1fc",
+        "hex": "#8ed1fc",
+        "alpha": 1,
+        "usedAs": {
+          "text": 1,
+          "background": 1,
+          "border": 1
+        },
+        "roles": []
+      },
+      "--wp--preset--color--pale-pink": {
+        "value": "#f78da7",
+        "hex": "#f78da7",
+        "alpha": 1,
+        "usedAs": {
+          "text": 1,
+          "background": 1,
+          "border": 1
+        },
+        "roles": []
+      },
+      "--wp--preset--color--cyan-bluish-gray": {
+        "value": "#abb8c3",
+        "hex": "#abb8c3",
+        "alpha": 1,
+        "usedAs": {
+          "text": 1,
+          "background": 1,
+          "border": 1
+        },
+        "roles": []
+      },
+      "--wp--preset--color--luminous-vivid-amber": {
+        "value": "#fcb900",
+        "hex": "#fcb900",
+        "alpha": 1,
+        "usedAs": {
+          "text": 1,
+          "background": 1,
+          "border": 1
+        },
+        "roles": []
+      },
+      "--wp--preset--color--vivid-red": {
+        "value": "#cf2e2e",
+        "hex": "#cf2e2e",
+        "alpha": 1,
+        "usedAs": {
+          "text": 1,
+          "background": 1,
+          "border": 1
+        },
+        "roles": []
+      },
+      "--wp--preset--color--vivid-green-cyan": {
+        "value": "#00d084",
+        "hex": "#00d084",
+        "alpha": 1,
+        "usedAs": {
+          "text": 1,
+          "background": 1,
+          "border": 1
+        },
+        "roles": []
+      },
+      "--wp--preset--color--light-green-cyan": {
+        "value": "#7bdcb5",
+        "hex": "#7bdcb5",
+        "alpha": 1,
+        "usedAs": {
+          "text": 1,
+          "background": 1,
+          "border": 1
+        },
+        "roles": []
+      },
+      "--wp--preset--color--white": {
+        "value": "#ffffff",
+        "hex": "#ffffff",
+        "alpha": 1,
+        "usedAs": {
+          "text": 1,
+          "background": 1,
+          "border": 1
+        },
+        "roles": [
+          "background",
+          "onPrimary"
+        ]
+      },
+      "--wp--preset--color--black": {
+        "value": "#000000",
+        "hex": "#000000",
+        "alpha": 1,
+        "usedAs": {
+          "text": 1,
+          "background": 1,
+          "border": 1
+        },
+        "roles": [
+          "text"
+        ]
+      },
+      "--wp--preset--color--luminous-vivid-orange": {
+        "value": "#ff6900",
+        "hex": "#ff6900",
+        "alpha": 1,
+        "usedAs": {
+          "text": 1,
+          "background": 1,
+          "border": 1
+        },
+        "roles": []
+      },
+      "--swiper-theme-color": {
+        "value": "#007aff",
+        "hex": "#007aff",
+        "alpha": 1,
+        "usedAs": {
+          "text": 1,
+          "background": 2,
+          "border": 1
+        },
+        "roles": []
+      }
+    }
+  },
+  "rolesDark": null,
+  "roleDetailsDark": null,
+  "fonts": {
+    "body": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "paragraph": "Roboto, sans-serif",
+    "heading": "Roboto, sans-serif",
+    "button": null,
+    "code": null,
+    "loaded": [
+      "eicons 400 normal",
+      "Roboto 400 normal",
+      "Roboto 500 normal",
+      "Roboto 600 normal",
+      "Roboto 700 normal",
+      "Font Awesome 5 Brands 400 normal",
+      "Font Awesome 5 Free 400 normal",
+      "Font Awesome 5 Free 900 normal"
+    ],
+    "roles": {
+      "display": {
+        "family": "Roboto",
+        "stack": "Roboto, sans-serif",
+        "weight": 400,
+        "selectors": [
+          "span.elementor-icon-list-text",
+          "a.elementor-item",
+          "p",
+          "h2.elementor-heading-title",
+          "p.elementor-divider__text",
+          "strong",
+          "a"
+        ]
+      },
+      "text": {
+        "family": "Roboto",
+        "stack": "Roboto, sans-serif",
+        "weight": 400,
+        "selectors": [
+          "span.elementor-icon-list-text",
+          "a.elementor-item",
+          "p",
+          "h2.elementor-heading-title",
+          "p.elementor-divider__text",
+          "strong",
+          "a"
+        ]
+      }
+    }
+  },
+  "logo": {
+    "kind": "img",
+    "tag": "img",
+    "src": "https://corajeyesperanza.org/wp-content/uploads/2023/05/CENTRO-DIURNO-CORAJE-Y-ESPERANZA.png",
+    "alt": "",
+    "score": 6,
+    "box": {
+      "x": 632.78125,
+      "y": 40,
+      "w": 133.984375,
+      "h": 133.984375
+    },
+    "file": "logo.png",
+    "source": "logo.png"
+  },
+  "favicon": "https://corajeyesperanza.org/wp-content/uploads/2023/05/CENTRO-DIURNO-CORAJE-Y-ESPERANZA-150x150.png",
+  "signals": {
+    "title": "Asociación Coraje y Esperanza – Centro Diurno de la Persona Adulta Mayor",
+    "description": null,
+    "siteName": null,
+    "lang": "es",
+    "themeColor": null,
+    "colorScheme": null,
+    "generator": "WordPress 7.1.5",
+    "h1": [],
+    "headings": [
+      "Menú",
+      "PARTNERS",
+      "PUBLICACIONES RECIENTES",
+      "ACCIÓN COMUNAL"
+    ],
+    "nav": [
+      "INICIO",
+      "QUIENES SOMOS",
+      "PARTICIPACION COMUNITARIA",
+      "INICIO",
+      "QUIENES SOMOS",
+      "PARTICIPACION COMUNITARIA",
+      "SERVICIOS",
+      "CONTÁCTENOS",
+      "SERVICIOS",
+      "CONTÁCTENOS",
+      "Inicio",
+      "Quienes Somos",
+      "PARTICIPACION COMUNITARIA",
+      "Servicios",
+      "Contáctanos"
+    ],
+    "darkModeSupport": false
+  },
+  "shots": {
+    "desktop": "current/desktop.png",
+    "mobile": "current/mobile.png",
+    "full": "current/full.png",
+    "header": "current/header.png"
+  },
+  "imagePalette": [
+    {
+      "hex": "#323948",
+      "share": 0.202
+    },
+    {
+      "hex": "#fdfefe",
+      "share": 0.189
+    },
+    {
+      "hex": "#c9cddb",
+      "share": 0.166
+    },
+    {
+      "hex": "#b2a3a5",
+      "share": 0.154
+    },
+    {
+      "hex": "#c6765f",
+      "share": 0.145
+    },
+    {
+      "hex": "#7f5b61",
+      "share": 0.144
+    }
+  ],
+  "status": "ok"
+}

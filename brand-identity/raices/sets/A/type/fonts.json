@@ -1,0 +1,36 @@
+{
+  "display": {
+    "family": "Bitter",
+    "file": "C:\\Users\\milo\\.cache\\brand-identity\\fonts\\instances\\Bitter-46b3045e0540d6c6.ttf",
+    "location": {
+      "wght": 700
+    },
+    "weights": [
+      700
+    ],
+    "features": []
+  },
+  "text": {
+    "family": "Bitter",
+    "file": "C:\\Users\\milo\\.cache\\brand-identity\\fonts\\instances\\Bitter-e3b4586e2d45b63a.ttf",
+    "location": {
+      "wght": 400
+    },
+    "weights": [
+      400,
+      700
+    ],
+    "features": []
+  },
+  "mono": {
+    "family": "Caprasimo",
+    "file": "C:\\Users\\milo\\.cache\\brand-identity\\fonts\\google\\ofl\\caprasimo\\Caprasimo-Regular.ttf",
+    "location": {
+      "wght": 400
+    },
+    "weights": [
+      400
+    ],
+    "features": []
+  }
+}

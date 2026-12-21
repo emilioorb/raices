@@ -1,0 +1,23 @@
+{
+  "schema": "brand-identity/palette@1",
+  "name": "Coraje y Esperanza",
+  "direction": "Los dos colores de la Asociación Coraje y Esperanza: azul en las letras y naranja en un solo acento.",
+  "brand": [
+    {
+      "id": "brand-1",
+      "name": "Azul Coraje",
+      "hex": "#1b4154",
+      "source": "chosen",
+      "locked": true,
+      "usage": "la palabra, títulos, superficies oscuras"
+    },
+    {
+      "id": "brand-2",
+      "name": "Naranja Esperanza",
+      "hex": "#f15b30",
+      "source": "chosen",
+      "locked": true,
+      "usage": "la tilde del logotipo y un acento por pantalla"
+    }
+  ]
+}

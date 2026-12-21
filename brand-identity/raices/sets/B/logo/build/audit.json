@@ -1,0 +1,41 @@
+{
+  "schema": "brand-identity/audit@1",
+  "findings": [
+    {
+      "id": "logo.dark-swap",
+      "component": "logo",
+      "severity": "info",
+      "measured": 1.75,
+      "threshold": null,
+      "message": "full-color-dark: brand-1 #1b4154 is 1.75:1 on #071116; drawn in the dark text colour #f1f3f5 (a colour stays only where it reads)",
+      "suggested_fix": null,
+      "roles": [
+        "brand-1"
+      ]
+    },
+    {
+      "id": "logo.dark-swap",
+      "component": "logo",
+      "severity": "info",
+      "measured": 1.75,
+      "threshold": null,
+      "message": "on-dark-background: brand-1 #1b4154 is 1.75:1 on #071116; drawn in the dark text colour #f1f3f5 (a colour stays only where it reads)",
+      "suggested_fix": null,
+      "roles": [
+        "brand-1"
+      ]
+    },
+    {
+      "id": "logo.small-size",
+      "component": "logo",
+      "severity": "warn",
+      "measured": {
+        "stroke_px2": 0.11,
+        "gap_px2": 1.41
+      },
+      "threshold": "1 px (raster erosion test, heuristic, uncalibrated)",
+      "message": "symbol-small at 16 px: features narrower than 1 px (lost 0.11 px², clogged 1.41 px²)",
+      "suggested_fix": "add or simplify symbol-small.svg: fewer, bolder parts"
+    }
+  ]
+}

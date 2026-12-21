@@ -1,0 +1,286 @@
+{
+  "schema": "brand-identity/identity@1",
+  "brand": {
+    "name": "raices",
+    "tagline": "Estimulación cognitiva con alma tica, lista para usar.",
+    "languages": [
+      "es"
+    ],
+    "doc_lang": "es",
+    "sector": "Estimulación cognitiva grupal para centros diurnos de personas mayores",
+    "numbers": false,
+    "copy": {
+      "sentence": {
+        "es": "Hoy conversamos sobre la pulpería de antes. ¿Qué compraba usted con cinco céntimos?"
+      },
+      "nav": [
+        "Sesión de hoy",
+        "Baúl",
+        "Registro"
+      ],
+      "cta": "Empezar sesión"
+    }
+  },
+  "set": {
+    "id": "B",
+    "name": "Voz propia",
+    "recommended": false,
+    "mechanism": "Una grotesca con carácter, de trazos irregulares y apretados, con la tilde en naranja; la misma familia sirve para toda la app.",
+    "expression_move": "La forma irregular de las letras es lo único que suena.",
+    "differs_by": "Es la ruta más contemporánea: una sola familia variable con personalidad, frente a las sans neutras de la categoría."
+  },
+  "axes": {
+    "warm_cool": 0,
+    "classic_contemporary": 2,
+    "quiet_loud": 0,
+    "friend_authority": -1
+  },
+  "components": {
+    "logo": {
+      "mode": "new",
+      "status": "proposed",
+      "source": null,
+      "sha256": null
+    },
+    "type": {
+      "mode": "new",
+      "status": "proposed",
+      "source": null,
+      "sha256": null
+    },
+    "palette": {
+      "mode": "keep",
+      "status": "fixed",
+      "source": "source/palette-kept.json",
+      "sha256": "42b66ca8630ae2e7fcddda6498b8c5795bc033614886068e04c0d6387405b9a1"
+    }
+  },
+  "type": {
+    "pairing_mode": "single-family",
+    "display": {
+      "family": "Bricolage Grotesque",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+        800
+      ],
+      "location": {
+        "wght": 800,
+        "opsz": 96,
+        "wdth": 100
+      },
+      "features": [],
+      "case": "lower",
+      "tracking": -25,
+      "fallback": "system-ui, sans-serif",
+      "file": null
+    },
+    "text": {
+      "family": "Bricolage Grotesque",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+        400,
+        700
+      ],
+      "location": {
+        "wght": 400,
+        "opsz": 14,
+        "wdth": 100
+      },
+      "features": [],
+      "case": "as-is",
+      "tracking": 0,
+      "fallback": "system-ui, sans-serif",
+      "file": null
+    },
+    "mono": null
+  },
+  "logo": {
+    "type": "wordmark",
+    "concept": "La palabra en una grotesca de formas irregulares, con la tilde en naranja.",
+    "symbol": null,
+    "wordmark": {
+      "text": "raíces",
+      "role": "display",
+      "location": null,
+      "tracking": -25,
+      "case": "lower"
+    },
+    "monogram": null,
+    "lockups": [
+      "horizontal"
+    ],
+    "colors": {
+      "wordmark": "brand-1"
+    },
+    "tags": [
+      "letterform"
+    ],
+    "clear_space": {
+      "unit": "cap-height",
+      "multiple": 1,
+      "inferred": true
+    },
+    "min_size": {
+      "px": 24,
+      "mm": 8
+    }
+  },
+  "palette": "palette.json",
+  "defaults_used": [
+    {
+      "id": "kept-palette",
+      "why": "Los dos colores son de la Asociación Coraje y Esperanza, por pedido del usuario."
+    }
+  ],
+  "rationale": [
+    {
+      "claim": "Bricolage Grotesque mezcla rasgos de grotescas francesas y británicas; sus formas irregulares le dan voz propia.",
+      "evidence": "practice",
+      "source": "https://fonts.google.com/specimen/Bricolage+Grotesque"
+    }
+  ],
+  "derived": [
+    {
+      "file": "card.png",
+      "requires": [
+        "logo",
+        "type",
+        "palette"
+      ],
+      "inputs_sha256": "c16a9a4c9bd6751a40b52b8c2063120d771870ee2439e7a1e9c0266907e95a4f"
+    }
+  ],
+  "audit": {
+    "schema": "brand-identity/audit@1",
+    "passed": true,
+    "counts": {
+      "gate": 0,
+      "warn": 2,
+      "info": 7
+    },
+    "findings": [
+      {
+        "id": "palette.contrast.light.border-on-background",
+        "component": "palette",
+        "severity": "info",
+        "measured": 1.24,
+        "threshold": 3.0,
+        "message": "light: border #e3e7e9 on background #ffffff is 1.24:1, below 3.0:1 (borders: dividers are exempt, input outlines need 3:1; WCAG 2, no rounding)",
+        "suggested_fix": {
+          "change": "modes.light.border",
+          "from": "#e3e7e9",
+          "to": "#69757c",
+          "how": "use neutral-500 (same scale)",
+          "ratio_after": 4.73
+        },
+        "roles": [
+          "light.border",
+          "light.background"
+        ]
+      },
+      {
+        "id": "palette.contrast.dark.border-on-background",
+        "component": "palette",
+        "severity": "info",
+        "measured": 1.87,
+        "threshold": 3.0,
+        "message": "dark: border #36434b on background #071116 is 1.87:1, below 3.0:1 (borders: dividers are exempt, input outlines need 3:1; WCAG 2, no rounding)",
+        "suggested_fix": {
+          "change": "modes.dark.border",
+          "from": "#36434b",
+          "to": "#69757c",
+          "how": "use neutral-500 (same scale)",
+          "ratio_after": 4.03
+        },
+        "roles": [
+          "dark.border",
+          "dark.background"
+        ]
+      },
+      {
+        "id": "palette.harmony.primary-accent",
+        "component": "palette",
+        "severity": "info",
+        "measured": -0.55,
+        "threshold": -0.3,
+        "message": "Ou-Luo two-colour model scores #1b4154 + #cd441a at -0.55 (negative = less harmonious on a grey CRT test, no context): model signal only; the pairing table in references/pairing.md takes precedence",
+        "suggested_fix": null,
+        "roles": [
+          "light.primary",
+          "light.accent"
+        ]
+      },
+      {
+        "id": "type.display+text.coverage.es_Latn.extended",
+        "component": "type",
+        "severity": "info",
+        "measured": "90/96",
+        "threshold": "100% auxiliary + punctuation",
+        "message": "Bricolage Grotesque lacks Spanish auxiliary/punctuation characters: Ĕ Ĭ Ŏ ĕ ĭ ŏ",
+        "suggested_fix": "fine if the brand never writes them (loanwords, names); else another family"
+      },
+      {
+        "id": "type.display+text.confusables",
+        "component": "type",
+        "severity": "warn",
+        "measured": 0.916,
+        "threshold": "0.9 (heuristic, uncalibrated)",
+        "message": "Bricolage Grotesque: I/l look alike at small sizes (IoU 0.92 at 48 px)",
+        "suggested_fix": "no ss/cv alternates; choose another face for small text and data"
+      },
+      {
+        "id": "type.display+text.web-weight",
+        "component": "type",
+        "severity": "info",
+        "measured": 132,
+        "threshold": null,
+        "message": "Bricolage Grotesque: ~132 KB WOFF2 for the brief's characters (one variable file, all weights; estimate)",
+        "suggested_fix": null
+      },
+      {
+        "id": "logo.dark-swap",
+        "component": "logo",
+        "severity": "info",
+        "measured": 1.75,
+        "threshold": null,
+        "message": "full-color-dark: brand-1 #1b4154 is 1.75:1 on #071116; drawn in the dark text colour #f1f3f5 (a colour stays only where it reads)",
+        "suggested_fix": null,
+        "roles": [
+          "brand-1"
+        ]
+      },
+      {
+        "id": "logo.dark-swap",
+        "component": "logo",
+        "severity": "info",
+        "measured": 1.75,
+        "threshold": null,
+        "message": "on-dark-background: brand-1 #1b4154 is 1.75:1 on #071116; drawn in the dark text colour #f1f3f5 (a colour stays only where it reads)",
+        "suggested_fix": null,
+        "roles": [
+          "brand-1"
+        ]
+      },
+      {
+        "id": "logo.small-size",
+        "component": "logo",
+        "severity": "warn",
+        "measured": {
+          "stroke_px2": 0.11,
+          "gap_px2": 1.41
+        },
+        "threshold": "1 px (raster erosion test, heuristic, uncalibrated)",
+        "message": "symbol-small at 16 px: features narrower than 1 px (lost 0.11 px², clogged 1.41 px²)",
+        "suggested_fix": "add or simplify symbol-small.svg: fewer, bolder parts"
+      }
+    ],
+    "defaults": {
+      "matched": []
+    }
+  },
+  "palette_build": {
+    "light_bg": "#ffffff"
+  }
+}

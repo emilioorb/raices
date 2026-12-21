@@ -1,0 +1,32 @@
+{
+ "units": "symbol grid 0..100; index = position in data-glyphs (1-based)",
+ "symbol-small": [
+  {
+   "id": "letra",
+   "text": "r",
+   "location": {
+    "wght": 800,
+    "opsz": 96,
+    "wdth": 100
+   },
+   "glyphs": [
+    {
+     "index": 1,
+     "char": "r",
+     "x0": 31.39,
+     "x1": 68.61,
+     "cap_top": 15.0,
+     "baseline": 85.0,
+     "stems": [
+      [
+       31.39,
+       48.91
+      ]
+     ],
+     "pen_x": 27.57,
+     "advance": 42.42
+    }
+   ]
+  }
+ ]
+}

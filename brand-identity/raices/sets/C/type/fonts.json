@@ -1,0 +1,25 @@
+{
+  "display": {
+    "family": "Young Serif",
+    "file": "C:\\Users\\milo\\.cache\\brand-identity\\fonts\\google\\ofl\\youngserif\\YoungSerif-Regular.ttf",
+    "location": {
+      "wght": 400
+    },
+    "weights": [
+      400
+    ],
+    "features": []
+  },
+  "text": {
+    "family": "Hanken Grotesk",
+    "file": "C:\\Users\\milo\\.cache\\brand-identity\\fonts\\instances\\HankenGrotesk-cb05c3745ddd267d.ttf",
+    "location": {
+      "wght": 400
+    },
+    "weights": [
+      400,
+      700
+    ],
+    "features": []
+  }
+}

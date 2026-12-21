@@ -1,0 +1,45 @@
+{
+  "schema": "brand-identity/brief@1",
+  "brand": "raices",
+  "tagline": "Estimulación cognitiva con alma tica, lista para usar.",
+  "site": null,
+  "languages": [
+    "es"
+  ],
+  "doc_lang": "es",
+  "numbers": false,
+  "components": {
+    "logo": "new",
+    "type": "new",
+    "palette": "keep"
+  },
+  "sources": {
+    "palette": "source/palette-kept.json"
+  },
+  "sets": 3,
+  "sector": "Estimulación cognitiva grupal para centros diurnos de personas mayores",
+  "audience": "Facilitadoras y voluntarios de centros diurnos; personas mayores de San Ramón que ven la sesión en la TV; sus familias",
+  "attributes": [
+    "cálida",
+    "respetuosa",
+    "costarricense"
+  ],
+  "competitors": [
+    "iN2L",
+    "Tovertafel",
+    "NeuronUP",
+    "CIRCA"
+  ],
+  "axes": [],
+  "copy": {
+    "sentence": {
+      "es": "Hoy conversamos sobre la pulpería de antes. ¿Qué compraba usted con cinco céntimos?"
+    },
+    "nav": [
+      "Sesión de hoy",
+      "Baúl",
+      "Registro"
+    ],
+    "cta": "Empezar sesión"
+  }
+}

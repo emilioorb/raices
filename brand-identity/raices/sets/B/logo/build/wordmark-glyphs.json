@@ -1,0 +1,87 @@
+{
+ "units": "wordmark: cap height 100, cap top y=0, baseline y=100, x from the pen origin; index = data-glyph",
+ "text": "raíces",
+ "glyphs": [
+  {
+   "index": 1,
+   "char": "r",
+   "x0": 5.45,
+   "x1": 58.64,
+   "pen_x": 0.0,
+   "advance": 58.03,
+   "cap_top": 0,
+   "baseline": 100,
+   "stems": [
+    [
+     5.45,
+     30.49
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "char": "a",
+   "x0": 56.82,
+   "x1": 131.97,
+   "pen_x": 54.24,
+   "advance": 82.27,
+   "cap_top": 0,
+   "baseline": 100,
+   "stems": []
+  },
+  {
+   "index": 3,
+   "char": "í",
+   "x0": 138.18,
+   "x1": 174.55,
+   "pen_x": 132.73,
+   "advance": 35.45,
+   "cap_top": 0,
+   "baseline": 100,
+   "stems": [
+    [
+     138.18,
+     162.73
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "char": "c",
+   "x0": 167.73,
+   "x1": 243.98,
+   "pen_x": 164.39,
+   "advance": 81.67,
+   "cap_top": 0,
+   "baseline": 100,
+   "stems": [
+    [
+     167.74,
+     192.43
+    ]
+   ]
+  },
+  {
+   "index": 5,
+   "char": "e",
+   "x0": 245.61,
+   "x1": 321.02,
+   "pen_x": 242.27,
+   "advance": 81.36,
+   "cap_top": 0,
+   "baseline": 100,
+   "stems": []
+  },
+  {
+   "index": 6,
+   "char": "s",
+   "x0": 323.42,
+   "x1": 395.76,
+   "pen_x": 319.85,
+   "advance": 78.33,
+   "cap_top": 0,
+   "baseline": 100,
+   "stems": []
+  }
+ ]
+}

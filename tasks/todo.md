@@ -1,0 +1,45 @@
+# Tareas
+
+## T0 · Estructura del repositorio (estado)
+
+Meta: dejar el repositorio con la estructura, los documentos y la configuración que piden los estándares EST, AGE, REV, DEP e IAS de Arclo.
+No es meta: escribir funcionalidades del SRS, elegir la librería de IndexedDB ni el hosting.
+Parada: `npm ci` y `npm run check:task` sin fallas, y el primer commit hecho.
+Evidencia: la salida de `check:task` y de `npm run test:e2e`.
+Escala: si una versión de la lista no instala o un peer choca, pare y avise.
+
+Hecho:
+
+- Raíz: `package.json` con workspaces (`web`, `tools/docs-word`), `.gitignore`, `.npmrc` (`ignore-scripts`, `save-exact`).
+- Documentos: CLAUDE.md, STACK.md, ARCHITECTURE.md, CONSTRAINTS.md, DESIGN.md, REVIEW.md, SECURITY.md, CHANGELOG.md, `docs/zonas.md`, `docs/adr/0001` y `0002`, `docs/intent/`.
+- `web/`: Vite 8, React 19, TypeScript 6.0 estricto, vite-plugin-pwa, Vitest, Playwright con axe, ESLint `strictTypeChecked`; una pantalla mínima con su prueba unitaria y su E2E.
+- `.claude/settings.json` (lectura de `.env` negada) y `.claude/skills/verify/`.
+- `.github/`: plantilla de PR, Dependabot y CI.
+
+Decidido:
+
+- TypeScript 6.0.3 y no 7.x, porque typescript-eslint 8.76 admite hasta < 6.1 (ADR-0002).
+- `raices.md` se queda en la raíz porque el SRS firmado la cita con esa ruta.
+- `registerType: 'prompt'` en la PWA: una actualización no recarga la página en medio de una sesión. Falta decidir cuándo se aplica.
+
+- `npm install` con un solo lockfile en la raíz; se borró `tools/docs-word/package-lock.json`.
+- `check:task` en verde (lint, tipos, 1 prueba unitaria, build con service worker) y E2E con axe en verde en tv-chrome, tv-edge y conduce-360.
+- `git init -b main`, sin commits.
+
+No funcionó:
+
+- jsdom 31 y 30 piden Node 24.15 o más nuevo; esta máquina tiene 24.13. Se fijó jsdom 29.1.1. Al subir Node, se puede subir jsdom.
+
+Pendiente de vigilar:
+
+- `npm audit` marca 4 vulnerabilidades moderadas en `glob` y `minimatch`, solo de desarrollo (dependencias de las herramientas de build). `npm audit --omit=dev --audit-level=high` pasa.
+
+Sigue:
+
+1. El primer commit: `🎉 chore: estructura del repositorio según los estándares de Arclo`.
+2. Validar `docs/zonas.md` y ADR-0002 con contexto nuevo (`doubt-driven-development`).
+3. Antes del ciclo 1 (2027-01-05), con ADR cada una: la librería de IndexedDB, el router si hace falta y cuándo se aplica una actualización de la PWA.
+4. El icono de 192 × 192 para el manifiesto (el kit trae 16, 32, 48 y 512).
+5. El canal real para reportar vulnerabilidades en SECURITY.md.
+6. `scripts/` como workspace cuando entre la revisión del contenido antes de publicar (RF-06 c4, RF-13 c6, RF-14 c6, RF-16 c5, RF-17 c7).
+7. Al crear el repositorio en GitHub: secret scanning y push protection (SEC-2), ruleset de `main` (REV-7, REV-9), CODEOWNERS con las rutas rojas de `docs/zonas.md`.

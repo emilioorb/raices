@@ -1,0 +1,29 @@
+{
+  "display": {
+    "family": "Bricolage Grotesque",
+    "file": "C:\\Users\\milo\\.cache\\brand-identity\\fonts\\instances\\BricolageGrotesque-da650bf191d5e4a2.ttf",
+    "location": {
+      "wght": 800,
+      "opsz": 96,
+      "wdth": 100
+    },
+    "weights": [
+      800
+    ],
+    "features": []
+  },
+  "text": {
+    "family": "Bricolage Grotesque",
+    "file": "C:\\Users\\milo\\.cache\\brand-identity\\fonts\\instances\\BricolageGrotesque-d9186759b02c93b0.ttf",
+    "location": {
+      "wght": 400,
+      "opsz": 14,
+      "wdth": 100
+    },
+    "weights": [
+      400,
+      700
+    ],
+    "features": []
+  }
+}

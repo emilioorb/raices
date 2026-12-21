@@ -1,0 +1,16 @@
+{
+  "name": "docs-word",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "python diagrams.py ../../docs/diagramas && node build.ts && pwsh -File finish.ps1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "docx": "^9.16.2"
+  }
+}

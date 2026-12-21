@@ -1,0 +1,11 @@
+:root {
+  --font-display: "Bitter", Rockwell, Georgia, serif;
+  --font-display-weight: 700;
+  --font-display-tracking: -0.010em;
+  --font-text: "Bitter", Rockwell, Georgia, serif;
+  --font-text-weight: 400;
+  --font-text-tracking: 0.000em;
+  --font-mono: "Caprasimo", Cooper Black, Georgia, serif;
+  --font-mono-weight: 400;
+  --font-mono-tracking: -0.010em;
+}

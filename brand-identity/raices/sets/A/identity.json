@@ -1,0 +1,333 @@
+{
+  "schema": "brand-identity/identity@1",
+  "brand": {
+    "name": "raices",
+    "tagline": "Estimulación cognitiva con alma tica, lista para usar.",
+    "languages": [
+      "es"
+    ],
+    "doc_lang": "es",
+    "sector": "Estimulación cognitiva grupal para centros diurnos de personas mayores",
+    "numbers": false,
+    "copy": {
+      "sentence": {
+        "es": "Hoy conversamos sobre la pulpería de antes. ¿Qué compraba usted con cinco céntimos?"
+      },
+      "nav": [
+        "Sesión de hoy",
+        "Baúl",
+        "Registro"
+      ],
+      "cta": "Empezar sesión"
+    }
+  },
+  "set": {
+    "id": "A",
+    "name": "Rótulo de pulpería",
+    "recommended": true,
+    "mechanism": "El rótulo pintado a mano de la pulpería: la palabra en letras gordas y blandas con la tilde en naranja, y una letra de remates gruesos, hermana del rótulo, para todo lo que se lee.",
+    "expression_move": "La letra de rótulo del logotipo es lo único que suena; se usa solo en el logotipo.",
+    "differs_by": "iN2L, Tovertafel y NeuronUP usan sans de software; ninguno tiene una letra de rótulo de barrio."
+  },
+  "axes": {
+    "warm_cool": -2,
+    "classic_contemporary": -1,
+    "quiet_loud": 1,
+    "friend_authority": -2
+  },
+  "components": {
+    "logo": {
+      "mode": "new",
+      "status": "proposed",
+      "source": null,
+      "sha256": null
+    },
+    "type": {
+      "mode": "new",
+      "status": "proposed",
+      "source": null,
+      "sha256": null
+    },
+    "palette": {
+      "mode": "keep",
+      "status": "fixed",
+      "source": "source/palette-kept.json",
+      "sha256": "42b66ca8630ae2e7fcddda6498b8c5795bc033614886068e04c0d6387405b9a1"
+    }
+  },
+  "type": {
+    "pairing_mode": "single-family",
+    "display": {
+      "family": "Bitter",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+        700
+      ],
+      "location": {
+        "wght": 700
+      },
+      "features": [],
+      "case": "as-is",
+      "tracking": -10,
+      "fallback": "Rockwell, Georgia, serif",
+      "file": null
+    },
+    "text": {
+      "family": "Bitter",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+        400,
+        700
+      ],
+      "location": {
+        "wght": 400
+      },
+      "features": [],
+      "case": "as-is",
+      "tracking": 0,
+      "fallback": "Rockwell, Georgia, serif",
+      "file": null
+    },
+    "mono": {
+      "family": "Caprasimo",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+        400
+      ],
+      "location": {},
+      "features": [],
+      "case": "lower",
+      "tracking": -10,
+      "fallback": "Cooper Black, Georgia, serif",
+      "file": null
+    }
+  },
+  "logo": {
+    "type": "wordmark",
+    "concept": "La palabra pintada como el rótulo de una pulpería, con la tilde en naranja.",
+    "symbol": null,
+    "wordmark": {
+      "text": "raíces",
+      "role": "mono",
+      "location": null,
+      "tracking": -10,
+      "case": "lower"
+    },
+    "monogram": null,
+    "lockups": [
+      "horizontal"
+    ],
+    "colors": {
+      "wordmark": "brand-1"
+    },
+    "tags": [
+      "letterform"
+    ],
+    "clear_space": {
+      "unit": "cap-height",
+      "multiple": 1,
+      "inferred": true
+    },
+    "min_size": {
+      "px": 24,
+      "mm": 8
+    },
+    "misuse": [
+      {
+        "do": "stretch"
+      },
+      {
+        "do": "rotate"
+      },
+      {
+        "do": "effects"
+      },
+      {
+        "do": "low-contrast"
+      },
+      {
+        "svg": "logo/misuse-1.svg",
+        "label": "No quite la tilde"
+      },
+      {
+        "svg": "logo/misuse-2.svg",
+        "label": "No invierta los colores: la tilde es lo único naranja"
+      }
+    ]
+  },
+  "palette": "palette.json",
+  "defaults_used": [
+    {
+      "id": "kept-palette",
+      "why": "Los dos colores son de la Asociación Coraje y Esperanza, por pedido del usuario."
+    }
+  ],
+  "rationale": [
+    {
+      "claim": "Caprasimo sigue la tradición de las letras gruesas de rótulo comercial; evoca la pulpería, que es un tema del programa.",
+      "evidence": "judgement",
+      "source": "https://fonts.google.com/specimen/Caprasimo"
+    },
+    {
+      "claim": "Bitter se diseñó para leer en pantalla; sus remates gruesos aguantan la lectura a distancia en la TV.",
+      "evidence": "practice",
+      "source": "https://fonts.google.com/specimen/Bitter"
+    },
+    {
+      "claim": "Diseño plano: sin sombras, degradados ni efectos, por decisión del proyecto.",
+      "evidence": "judgement",
+      "source": null
+    }
+  ],
+  "derived": [
+    {
+      "file": "card.png",
+      "requires": [
+        "logo",
+        "type",
+        "palette"
+      ],
+      "inputs_sha256": "471858731f7ee7f2688897493a9ac85738060d6408a70fc794c26c4bb260240a"
+    }
+  ],
+  "audit": {
+    "schema": "brand-identity/audit@1",
+    "passed": false,
+    "counts": {
+      "gate": 1,
+      "warn": 0,
+      "info": 9
+    },
+    "findings": [
+      {
+        "id": "palette.keep-changed",
+        "component": "palette",
+        "severity": "gate",
+        "measured": "1f7e9bc5b8bd",
+        "threshold": "42b66ca8630a",
+        "message": "kept palette source changed since intake",
+        "suggested_fix": null
+      },
+      {
+        "id": "palette.contrast.light.border-on-background",
+        "component": "palette",
+        "severity": "info",
+        "measured": 1.24,
+        "threshold": 3.0,
+        "message": "light: border #e3e7e9 on background #ffffff is 1.24:1, below 3.0:1 (borders: dividers are exempt, input outlines need 3:1; WCAG 2, no rounding)",
+        "suggested_fix": {
+          "change": "modes.light.border",
+          "from": "#e3e7e9",
+          "to": "#69757c",
+          "how": "use neutral-500 (same scale)",
+          "ratio_after": 4.73
+        },
+        "roles": [
+          "light.border",
+          "light.background"
+        ]
+      },
+      {
+        "id": "palette.contrast.dark.border-on-background",
+        "component": "palette",
+        "severity": "info",
+        "measured": 1.87,
+        "threshold": 3.0,
+        "message": "dark: border #36434b on background #071116 is 1.87:1, below 3.0:1 (borders: dividers are exempt, input outlines need 3:1; WCAG 2, no rounding)",
+        "suggested_fix": {
+          "change": "modes.dark.border",
+          "from": "#36434b",
+          "to": "#69757c",
+          "how": "use neutral-500 (same scale)",
+          "ratio_after": 4.03
+        },
+        "roles": [
+          "dark.border",
+          "dark.background"
+        ]
+      },
+      {
+        "id": "palette.harmony.primary-accent",
+        "component": "palette",
+        "severity": "info",
+        "measured": -0.55,
+        "threshold": -0.3,
+        "message": "Ou-Luo two-colour model scores #1b4154 + #cd441a at -0.55 (negative = less harmonious on a grey CRT test, no context): model signal only; the pairing table in references/pairing.md takes precedence",
+        "suggested_fix": null,
+        "roles": [
+          "light.primary",
+          "light.accent"
+        ]
+      },
+      {
+        "id": "type.display+text.web-weight",
+        "component": "type",
+        "severity": "info",
+        "measured": 36,
+        "threshold": null,
+        "message": "Bitter: ~36 KB WOFF2 for the brief's characters (one variable file, all weights; estimate)",
+        "suggested_fix": null
+      },
+      {
+        "id": "type.mono.coverage.es_Latn.extended",
+        "component": "type",
+        "severity": "info",
+        "measured": "76/96",
+        "threshold": "100% auxiliary + punctuation",
+        "message": "Caprasimo lacks Spanish auxiliary/punctuation characters: Ă Ā Ĕ Ē Ĭ Ī Ŏ Ō Ŭ Ū ă ā (+8)",
+        "suggested_fix": "fine if the brand never writes them (loanwords, names); else another family"
+      },
+      {
+        "id": "type.mono.coverage.gf-latin-core",
+        "component": "type",
+        "severity": "info",
+        "measured": "213/319",
+        "threshold": "GF Latin Core",
+        "message": "Caprasimo misses 106/319 GF Latin Core codepoints (reach beyond the brief's languages)",
+        "suggested_fix": "matters only if the brand may add more Latin-script languages"
+      },
+      {
+        "id": "type.mono.web-weight",
+        "component": "type",
+        "severity": "info",
+        "measured": 16,
+        "threshold": null,
+        "message": "Caprasimo: ~16 KB WOFF2 for the brief's characters (per weight file; estimate)",
+        "suggested_fix": null
+      },
+      {
+        "id": "logo.dark-swap",
+        "component": "logo",
+        "severity": "info",
+        "measured": 1.75,
+        "threshold": null,
+        "message": "full-color-dark: brand-1 #1b4154 is 1.75:1 on #071116; drawn in the dark text colour #f1f3f5 (a colour stays only where it reads)",
+        "suggested_fix": null,
+        "roles": [
+          "brand-1"
+        ]
+      },
+      {
+        "id": "logo.dark-swap",
+        "component": "logo",
+        "severity": "info",
+        "measured": 1.75,
+        "threshold": null,
+        "message": "on-dark-background: brand-1 #1b4154 is 1.75:1 on #071116; drawn in the dark text colour #f1f3f5 (a colour stays only where it reads)",
+        "suggested_fix": null,
+        "roles": [
+          "brand-1"
+        ]
+      }
+    ],
+    "defaults": {
+      "matched": []
+    }
+  },
+  "palette_build": {
+    "light_bg": "#ffffff"
+  }
+}
