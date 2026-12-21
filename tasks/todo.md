@@ -40,6 +40,10 @@ Sigue:
 2. Validar `docs/zonas.md` y ADR-0002 con contexto nuevo (`doubt-driven-development`).
 3. Antes del ciclo 1 (2027-01-05), con ADR cada una: la librería de IndexedDB, el router si hace falta y cuándo se aplica una actualización de la PWA.
 4. El icono de 192 × 192 para el manifiesto (el kit trae 16, 32, 48 y 512).
-5. El canal real para reportar vulnerabilidades en SECURITY.md.
-6. `scripts/` como workspace cuando entre la revisión del contenido antes de publicar (RF-06 c4, RF-13 c6, RF-14 c6, RF-16 c5, RF-17 c7).
-7. Al crear el repositorio en GitHub: secret scanning y push protection (SEC-2), ruleset de `main` (REV-7, REV-9), CODEOWNERS con las rutas rojas de `docs/zonas.md`.
+5. `scripts/` como workspace cuando entre la revisión del contenido antes de publicar (RF-06 c4, RF-13 c6, RF-14 c6, RF-16 c5, RF-17 c7).
+
+GitHub (https://github.com/emilioorb/raices, público):
+
+- Activo: secret scanning y push protection (SEC-2), reporte privado de vulnerabilidades, alertas y actualizaciones de seguridad de Dependabot.
+- Ruleset `main`: sin borrado ni force push, historia lineal (solo squash), PR obligatorio con conversaciones resueltas, check `check` de CI obligatorio y al día con `main`, sin excepciones.
+- Aprobaciones requeridas: 0, porque hay una sola persona y GitHub no deja aprobar el PR propio. CODEOWNERS pide la revisión, no la exige. Cuando haya una segunda persona, subir a 1 con aprobación del último push (REV-9).

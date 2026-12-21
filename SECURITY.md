@@ -9,7 +9,7 @@
 
 ## Cómo reportar una vulnerabilidad
 
-No abra un issue público. Escriba al líder del proyecto, Emilio José Rodríguez Briceño, por el medio que indique el centro, con el asunto «Vulnerabilidad: Raíces».
+No abra un issue público. Repórtela en privado con el botón «Report a vulnerability» de la pestaña [Security](https://github.com/emilioorb/raices/security/advisories/new) del repositorio.
 
 Incluya, si puede:
 
