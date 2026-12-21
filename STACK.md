@@ -10,7 +10,7 @@
 | Pruebas unitarias y de componente | Vitest 5, jsdom, Testing Library | Estándar PRU |
 | Pruebas de punta a punta | Playwright 1.66 y axe | RNF-06 (Chrome y Edge, 1920 × 1080 y 360 px), RNF-09 (WCAG 2.2 AA) |
 | Lint | ESLint 10, typescript-eslint `strictTypeChecked` | Estándar TS de Arclo |
-| Node | 24 o más nuevo | `engines` en `package.json` |
+| Node | 26 LTS (26.15.1 en `.nvmrc`) | `engines` en `package.json`; jsdom 31 pide Node 26 |
 | Hosting | Sitio estático gratuito, por definir antes de producción | SRS, sección 12 |
 
 ## Comandos

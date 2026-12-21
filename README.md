@@ -53,7 +53,7 @@ Raíces no diagnostica, no evalúa y no promete mejorar la memoria.
 
 ## Empezar
 
-Requiere Node 24 o más nuevo.
+Requiere Node 26 o más nuevo (`.nvmrc`: 26.15.1 LTS).
 
 ```sh
 npm ci
