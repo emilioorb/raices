@@ -1,0 +1,24 @@
+.inicio {
+  display: grid;
+  gap: 24px;
+  align-content: center;
+  justify-items: center;
+  width: 100%;
+  max-width: 1440px;
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+  text-align: center;
+}
+
+.inicio__marca img {
+  width: min(480px, 80vw);
+  height: auto;
+}
+
+.inicio__descripcion {
+  max-width: 36ch;
+  color: var(--ui-texto-secundario);
+  font-size: 1.375rem;
+}
