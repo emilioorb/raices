@@ -79,3 +79,149 @@
 .proyeccion :focus-visible {
   outline-width: 6px;
 }
+
+/* Pregunta (RF-02 c2, RF-03): 12 columnas de 122 px con medianil de 24 px dentro de la zona segura. */
+
+.pregunta {
+  position: absolute;
+  inset: calc(54 * var(--u)) calc(96 * var(--u));
+  display: grid;
+  grid-template-columns: calc(998 * var(--u)) calc(706 * var(--u));
+  gap: calc(24 * var(--u));
+}
+
+.pregunta__columna {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(24 * var(--u));
+  min-width: 0;
+}
+
+.pregunta__clave {
+  margin: 0;
+  color: var(--proj-clave);
+  font-size: calc(64 * var(--u));
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.pregunta__texto {
+  margin: 0;
+  color: var(--proj-pregunta);
+  font-size: calc(96 * var(--u));
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+/* El espacio de la pista se reserva desde el peldaño 1: la pregunta no se mueve cuando aparece. */
+.pregunta__pista {
+  margin: 0;
+  min-height: calc(72 * 1.25 * 2 * var(--u));
+  color: var(--proj-texto);
+  font-size: calc(72 * var(--u));
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.pregunta__pista[hidden] {
+  display: block;
+  visibility: hidden;
+}
+
+.pregunta__foto {
+  width: 100%;
+  height: calc(972 * var(--u));
+  object-fit: cover;
+}
+
+.pregunta--opciones {
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr;
+}
+
+.pregunta__franja {
+  display: flex;
+  flex-direction: column;
+  gap: calc(12 * var(--u));
+  max-height: calc(324 * var(--u));
+}
+
+.pregunta__opciones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(24 * var(--u));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  align-self: end;
+}
+
+.pregunta__marco {
+  position: relative;
+}
+
+.pregunta__foto-opcion {
+  display: block;
+  width: 100%;
+  height: calc(540 * var(--u));
+  object-fit: cover;
+}
+
+/* El número va sobre fondo liso para leerse sobre cualquier foto (RNF-07). */
+.pregunta__numero {
+  position: absolute;
+  top: 0;
+  left: 0;
+  min-width: calc(120 * var(--u));
+  padding: calc(4 * var(--u)) calc(24 * var(--u));
+  background: var(--proj-fondo);
+  color: var(--proj-pregunta);
+  font-size: calc(96 * var(--u));
+  font-weight: 700;
+  line-height: 1.08;
+  text-align: center;
+}
+
+.pregunta__nombre {
+  margin: calc(8 * var(--u)) 0 0;
+  color: var(--proj-texto);
+  font-size: calc(64 * var(--u));
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pregunta__pista:not([hidden]),
+  .pregunta__opciones,
+  .pregunta__foto {
+    animation: proyeccion-aparece var(--dur-pantalla) var(--ease-out);
+  }
+}
+
+/* Miniatura: el mismo lienzo, escalado al ancho de su contenedor. */
+.miniatura {
+  margin: 0;
+}
+
+.miniatura__marco {
+  container-type: inline-size;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--ui-borde);
+  border-radius: var(--radio-md);
+  background: var(--proj-fondo);
+}
+
+.miniatura__lienzo {
+  --u: calc(100cqw / 1920);
+
+  position: relative;
+  width: calc(1920 * var(--u));
+  height: calc(1080 * var(--u));
+  color: var(--proj-texto);
+}
+
+.miniatura figcaption {
+  margin-top: 4px;
+}

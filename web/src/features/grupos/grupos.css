@@ -1,0 +1,27 @@
+/* Teléfono en horizontal: el formulario a la derecha, a la vista sin scroll; la lista a la izquierda. */
+@media (max-height: 499px) and (min-width: 600px) {
+  .pagina.grupos {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'migas formulario'
+      'titulo formulario'
+      'lista formulario';
+    align-items: start;
+  }
+
+  .pagina.grupos > .pagina__migas {
+    grid-area: migas;
+  }
+
+  .pagina.grupos > h1 {
+    grid-area: titulo;
+  }
+
+  .pagina.grupos > .tarjeta {
+    grid-area: formulario;
+  }
+
+  .pagina.grupos > .grupos__lista {
+    grid-area: lista;
+  }
+}

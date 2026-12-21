@@ -1,5 +1,43 @@
 # Tareas
 
+## T6 · Escalera de apoyos y primer tema del Baúl (en curso)
+
+Meta: RF-03, criterios 1 a 6, con RN-03 y RN-04; RF-02 c2 (foto, palabra clave y pregunta a la vez); el modelo del contenido de fábrica y su revisión antes de publicar (RF-13 c2 y c6, RF-06 c4); un primer tema del Baúl, «La pulpería de antes», con fotos de Wikimedia Commons de licencia libre.
+No es meta: los otros nueve temas, el sonido del tema (RF-13 c1), la elección entre dos temas (RF-04) y las notas completas sobre la proyección (RF-06).
+Parada: `check:task` y `test:e2e` en verde; una prueba nombrada por criterio; la revisión del contenido corre en `check:task` y falla nombrando el recurso.
+Evidencia: salida de los dos comandos y capturas de `verify` de la pregunta en cada peldaño (RF-03) en 1920 × 1080 y 1024 × 768, y de la escalera de quien conduce en 360 × 740.
+Escala: si una foto no tiene licencia verificable en su página de Commons, no entra.
+
+Decidido (2026-12-21, con Emilio):
+
+- «Repetir» vuelve al peldaño 1: la pregunta se hace otra vez desde cero. RN-03 se lee como que no se baja un peldaño a la vez.
+- Las fotos salen de Wikimedia Commons, solo de dominio público, CC0, CC BY o CC BY-SA, verificadas en la página del archivo; se empaquetan con la app y su autor, licencia y enlace quedan en el contenido (RN-09).
+- «Siguiente» (y el clicker) sube la escalera peldaño a peldaño y, con la respuesta a la vista, pasa de pregunta: es la única acción principal (DESIGN.md).
+- La pregunta y el peldaño se guardan en la sesión en curso sin cambiar el almacén: una sesión guardada antes los lee como 0 y 1, con su prueba.
+- Mientras el Baúl tenga un solo tema, la Actividad central lo usa sin pedir elección (RF-04 c4). Los créditos de cada foto los ve quien conduce, no el grupo.
+
+Hecho (auditoría responsive, 2026-12-21, a pedido de Emilio):
+
+- Sesión con la composición de DESIGN.md: dos columnas desde 1024 px (miniatura y barra a la izquierda, notas con scroll propio a la derecha), barra fija abajo por debajo de 1024 px, escalera y «Siguiente» de 64 px, rejilla de 2 × 2 por debajo de 600 px.
+- Inicio: logo recortado a su trazo, ancho de 640 px; en teléfono horizontal, marca a la izquierda y acción a la derecha. Grupos: el formulario antes de la lista y, en horizontal, al lado.
+- `e2e/responsive.spec.ts`: 7 pantallas × 11 tamaños de quien conduce, sin scroll horizontal, sin texto de menos de 16 px ni controles de menos de 48 px, contenido de 1440 px o menos, la acción principal a la vista en todos (también en 640 × 360) y axe en claro y oscuro. El texto de la miniatura queda fuera de la regla de 16 px: es la proyección reducida y está oculta a lectores de pantalla.
+- `check:task` en verde (104 unitarias) y `test:e2e` 137 de 137.
+
+Hecho (`/code-review` del diff, zona amarilla): cuatro hallazgos importantes, corregidos con su prueba.
+
+- El foco se perdía al usar un apoyo (el botón se desmonta): ahora pasa a la acción principal nueva (WCAG 2.4.3).
+- `responsive.spec.ts` abría páginas propias sin el vigilante de red y de consola: ahora usa la página del fixture con `test.use`.
+- «Proyectar» con una confirmación abierta dejaba el clicker sin efecto: queda desactivado mientras se confirma.
+- La barra fija tapaba el foco por debajo de 1024 px: su alto se mide y va a `scroll-padding-bottom`; en teléfono horizontal la barra pasa a la columna derecha. La E2E mide las dos cosas y que ningún control quede cortado por el borde.
+
+Hecho (`security-auditor` del cambio en `sesion-en-curso`, zona roja): 0 críticos, 0 altos, 0 medios, 3 bajos, corregidos con su prueba. Sin migración: los campos son opcionales y sin índice.
+
+- Una pregunta fuera de rango (contenido que cambió con una versión nueva) se ajusta a la última del bloque, al leer y al moverse.
+- Una pregunta o un peldaño dañados ya no pierden la sesión: se sigue en la pregunta 0 y el peldaño 1.
+- `Number.isSafeInteger` en vez de `Number.isInteger`.
+
+Deuda para RF-04: la pregunta es un índice dentro de un tema que no se guarda. Con la elección entre dos temas, guardar `temaId` en la sesión en curso y validarlo contra `TEMAS` al leer.
+
 ## T5 · Proyección a pantalla completa (cerrada)
 
 Meta: RF-02, criterios 1, 3 y 4, en modo de una pantalla, con el lienzo de DESIGN.md («Proyección», «Pantalla completa», «Teclado, control remoto y clicker»).

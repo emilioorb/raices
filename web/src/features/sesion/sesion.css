@@ -1,0 +1,287 @@
+/* DESIGN.md, «Composición de quien conduce» y «Cada dispositivo, con sus trampas». */
+
+.pagina.pagina--sesion {
+  gap: 16px;
+  max-width: 1440px;
+  padding-top: max(16px, env(safe-area-inset-top));
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+
+.conducir {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.conducir p,
+.conducir h1 {
+  margin: 0;
+}
+
+.conducir__encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px 32px;
+}
+
+/* La miniatura cede alto: la escalera y «Siguiente» se ven sin scroll desde 600 px de alto. */
+.conducir .miniatura {
+  width: max(min(100%, 280px), min(100%, calc((100dvh - 380px) * 16 / 9)));
+}
+
+.notas {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 24px;
+  border: 1px solid var(--ui-borde);
+  border-radius: var(--radio-md);
+  background: var(--ui-superficie);
+  font-size: 1.375rem;
+  line-height: 1.5;
+}
+
+.notas p,
+.notas li {
+  max-width: 60ch;
+}
+
+.notas h2 {
+  margin: 0;
+}
+
+.notas h3 {
+  margin: 8px 0 0;
+  font-size: 1.125rem;
+}
+
+.notas__literal {
+  font-weight: 700;
+}
+
+.notas summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--toque);
+  cursor: pointer;
+}
+
+/* Por debajo de 1024 px, la escalera y «Siguiente» quedan en una barra fija abajo. */
+.conducir__barra {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: grid;
+  gap: 12px;
+  padding: 12px 0 max(12px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--ui-borde);
+  background: var(--ui-fondo);
+}
+
+.conducir__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 12px;
+}
+
+.conducir__pasos {
+  display: flex;
+  gap: 12px;
+}
+
+.conducir__secundarias {
+  gap: 12px 32px;
+}
+
+/* .conducir delante: tiene que ganarle a .boton, que se carga después. */
+.conducir .boton--grande {
+  min-width: 160px;
+  min-height: 64px;
+  font-size: 1.125rem;
+}
+
+.conducir .boton--siguiente {
+  min-width: 200px;
+}
+
+.peldano {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.peldano__segmentos {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.peldano__segmento {
+  width: 40px;
+  height: 8px;
+  border: 1px solid var(--ui-borde-campo);
+}
+
+.peldano__segmento--hecho {
+  background: var(--primario);
+}
+
+/* --alto-barra lo mide la pantalla de la sesión; 240 px solo mientras no hay medida. */
+html:has(.conducir__barra) {
+  scroll-padding-bottom: calc(var(--alto-barra, 240px) + 16px);
+}
+
+@media (min-width: 1024px) {
+  .conducir {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    grid-template-areas:
+      'encabezado notas'
+      'miniatura notas'
+      'barra notas';
+    align-items: start;
+    column-gap: 32px;
+  }
+
+  .conducir__encabezado {
+    grid-area: encabezado;
+  }
+
+  .conducir .miniatura {
+    grid-area: miniatura;
+  }
+
+  .conducir__barra {
+    position: static;
+    grid-area: barra;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  /* Solo las notas hacen scroll, dentro de su panel. */
+  .conducir__notas {
+    position: sticky;
+    top: 24px;
+    grid-area: notas;
+    max-height: calc(100dvh - 48px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  html:has(.conducir__barra) {
+    scroll-padding-bottom: 0;
+  }
+
+  .conducir__acciones,
+  .escalera,
+  .conducir__pasos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  .conducir__acciones {
+    grid-template-columns: 1fr;
+  }
+
+  .conducir .boton--grande,
+  .conducir .boton--siguiente {
+    min-width: 0;
+  }
+}
+
+/* Por debajo de 600 px, la escalera en rejilla de 2 × 2 con botones de 56 px. */
+@media (max-width: 599px) {
+  .conducir__acciones,
+  .escalera,
+  .conducir__pasos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  .conducir__acciones {
+    grid-template-columns: 1fr;
+  }
+
+  .conducir .boton--grande,
+  .conducir .boton--siguiente {
+    min-width: 0;
+    min-height: 56px;
+  }
+}
+
+/* Pantalla de menos de 500 px de alto: botones de 48 px. */
+@media (max-height: 499px) {
+  .conducir .boton--grande {
+    min-height: var(--toque);
+  }
+
+  .conducir .miniatura {
+    width: min(100%, 280px);
+  }
+}
+
+/*
+ * Teléfono en horizontal (y cualquier ventana muy baja): una barra fija abajo taparía casi todo.
+ * La barra pasa a la columna derecha, fija arriba y con scroll propio; la miniatura y las notas, a la izquierda.
+ */
+@media (max-height: 499px) and (min-width: 600px) {
+  .conducir {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'encabezado barra'
+      'miniatura barra'
+      'notas barra';
+    align-items: start;
+    column-gap: 24px;
+  }
+
+  .conducir__encabezado {
+    grid-area: encabezado;
+  }
+
+  .conducir .miniatura {
+    grid-area: miniatura;
+  }
+
+  .conducir__notas {
+    position: static;
+    grid-area: notas;
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  .conducir__barra {
+    position: sticky;
+    top: 16px;
+    bottom: auto;
+    grid-area: barra;
+    max-height: calc(100dvh - 32px);
+    padding-top: 0;
+    border-top: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  html:has(.conducir__barra) {
+    scroll-padding-bottom: 0;
+  }
+
+  .conducir__acciones,
+  .escalera,
+  .conducir__pasos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  .conducir__acciones {
+    grid-template-columns: 1fr;
+  }
+
+  .conducir .boton--grande,
+  .conducir .boton--siguiente {
+    min-width: 0;
+  }
+}

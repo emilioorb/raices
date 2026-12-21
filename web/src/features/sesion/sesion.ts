@@ -2,6 +2,7 @@ import type { SesionEnCursoGuardada, SesionGuardada } from '@/lib/almacen/esquem
 
 import { ULTIMO_BLOQUE } from './bloques';
 import { type Dominio, esDominio } from './dominios';
+import { esPeldano, type Peldano } from './escalera';
 
 export interface SesionEnCurso {
   readonly grupoId: string;
@@ -9,9 +10,15 @@ export interface SesionEnCurso {
   readonly dia: string;
   readonly dominio: Dominio;
   readonly bloque: number;
+  readonly pregunta: number;
+  readonly peldano: Peldano;
 }
 
-export type SesionEnCursoLeida = Omit<SesionEnCursoGuardada, 'dominio'> & { readonly dominio: Dominio };
+export type SesionEnCursoLeida = Omit<SesionEnCursoGuardada, 'dominio' | 'pregunta' | 'peldano'> & {
+  readonly dominio: Dominio;
+  readonly pregunta: number;
+  readonly peldano: Peldano;
+};
 
 export interface SesionTerminada {
   readonly grupoId: string;
@@ -36,7 +43,7 @@ function esObjeto(valor: unknown): valor is Record<string, unknown> {
 
 export function leerSesionEnCurso(valor: unknown): SesionEnCursoLeida | null {
   if (!esObjeto(valor)) return null;
-  const { grupoId, dia, dominio, bloque, empezadaEn } = valor;
+  const { grupoId, dia, dominio, bloque, empezadaEn, pregunta, peldano } = valor;
   if (
     typeof grupoId !== 'string' ||
     !esDia(dia) ||
@@ -49,7 +56,10 @@ export function leerSesionEnCurso(valor: unknown): SesionEnCursoLeida | null {
   ) {
     return null;
   }
-  return { grupoId, dia, dominio, bloque, empezadaEn };
+  /* Pregunta y peldaño son solo dónde va la pantalla: si faltan (sesión anterior a RF-03) o están dañados, se empieza la pregunta 1. */
+  const preguntaValida = typeof pregunta === 'number' && Number.isSafeInteger(pregunta) && pregunta >= 0 ? pregunta : 0;
+  const peldanoValido = esPeldano(peldano) ? peldano : 1;
+  return { grupoId, dia, dominio, bloque, pregunta: preguntaValida, peldano: peldanoValido, empezadaEn };
 }
 
 export function leerSesionTerminada(valor: unknown): SesionTerminada | null {
