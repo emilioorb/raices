@@ -18,7 +18,7 @@ describe('Grupos en pantalla', () => {
     await usuario.type(await screen.findByLabelText('Nombre del grupo'), 'Grupo de los martes');
     await usuario.click(screen.getByRole('button', { name: 'Crear grupo' }));
 
-    expect(await screen.findByRole('heading', { name: 'Grupos del centro' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Sesión de hoy' })).toBeInTheDocument();
     expect(screen.getByText('Grupo de los martes')).toBeInTheDocument();
   });
 
@@ -80,13 +80,10 @@ describe('Grupos en pantalla', () => {
   });
 
   it('RF-01, criterio 6: un grupo con sesiones no ofrece quitarse', async () => {
-    const { base } = await renderizarApp('/grupos');
-    await base.put('grupos', { id: 'g1', nombre: 'Miércoles', creadoEn: '2027-01-05T15:00:00.000Z' });
-    await base.put('sesiones', { id: 's1', grupoId: 'g1', fecha: '2027-01-06' });
-    const usuario = userEvent.setup();
-
-    await usuario.type(await screen.findByLabelText('Nombre del grupo'), 'Otro');
-    await usuario.click(screen.getByRole('button', { name: 'Crear grupo' }));
+    await renderizarApp('/grupos', async (base) => {
+      await base.put('grupos', { id: 'g1', nombre: 'Miércoles', creadoEn: '2027-01-05T15:00:00.000Z' });
+      await base.put('sesiones', { id: 's1', grupoId: 'g1', dia: '2027-01-06', dominio: 'baul', terminadaEn: '2027-01-06T16:00:00.000Z' });
+    });
 
     const lista = await screen.findByRole('list', { name: 'Grupos del centro' });
     const fila = (await within(lista).findByText('Miércoles')).closest('li');

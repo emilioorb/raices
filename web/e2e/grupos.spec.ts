@@ -1,5 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, type Page, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
+
+import { expect, test } from './fixtures';
 
 const ETIQUETAS_WCAG = ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'];
 
@@ -25,7 +27,7 @@ test('RF-01, criterio 6: recién instalada pide el primer grupo, y el grupo sigu
   await sinViolaciones(page);
 
   await crearGrupo(page, 'Grupo de prueba');
-  await expect(page.getByRole('heading', { name: 'Grupos del centro' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Sesión de hoy' })).toBeVisible();
 
   await page.reload();
   await expect(page.getByText('Grupo de prueba')).toBeVisible();

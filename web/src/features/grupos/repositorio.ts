@@ -1,6 +1,8 @@
 import type { BaseRaices } from '@/lib/almacen/base';
 import { type ErrorDeAlmacen, enElAlmacen } from '@/lib/almacen/errores';
-import type { GrupoGuardado } from '@/lib/almacen/esquema';
+import { CLAVE_DE_LA_SESION_EN_CURSO, type GrupoGuardado } from '@/lib/almacen/esquema';
+import { esGrupoGuardado, grupoYDiaDeSesionEnCurso } from '@/lib/almacen/validar';
+import { diaEnCostaRica } from '@/lib/fecha';
 import { exito, fallo, type Resultado } from '@/lib/resultado';
 
 import { type ErrorDeNombre, type Grupo, validarNombre } from './grupo';
@@ -10,19 +12,7 @@ type DatosDanados = 'datos-danados';
 export type ErrorAlLeer = DatosDanados | ErrorDeAlmacen;
 export type ErrorAlCrear = ErrorDeNombre | DatosDanados | ErrorDeAlmacen;
 export type ErrorAlRenombrar = ErrorDeNombre | 'no-existe' | DatosDanados | ErrorDeAlmacen;
-export type ErrorAlQuitar = 'tiene-sesiones' | 'no-existe' | ErrorDeAlmacen;
-
-function esGrupoGuardado(valor: unknown): valor is GrupoGuardado {
-  if (typeof valor !== 'object' || valor === null) return false;
-  return (
-    'id' in valor &&
-    typeof valor.id === 'string' &&
-    'nombre' in valor &&
-    typeof valor.nombre === 'string' &&
-    'creadoEn' in valor &&
-    typeof valor.creadoEn === 'string'
-  );
-}
+export type ErrorAlQuitar = 'tiene-sesiones' | 'tiene-sesion-en-curso' | 'no-existe' | ErrorDeAlmacen;
 
 function validarGuardados(leidos: unknown[]): Resultado<GrupoGuardado[], DatosDanados> {
   return leidos.every(esGrupoGuardado) ? exito(leidos) : fallo('datos-danados');
@@ -102,16 +92,22 @@ export function renombrarGrupo(
   });
 }
 
-export function quitarGrupo(base: BaseRaices, id: string): Promise<Resultado<null, ErrorAlQuitar>> {
+/** RN-11: un grupo con una sesión empezada hoy no se quita; la de otro día ya no vale y se borra con él. */
+export function quitarGrupo(base: BaseRaices, id: string, ahora: Date): Promise<Resultado<null, ErrorAlQuitar>> {
   return enElAlmacen(async () => {
-    const tx = base.transaction(['grupos', 'sesiones'], 'readwrite');
+    const tx = base.transaction(['grupos', 'sesiones', 'sesion-en-curso'], 'readwrite');
     const grupos = tx.objectStore('grupos');
+    const enCursoAlmacen = tx.objectStore('sesion-en-curso');
     const existe = (await grupos.count(id)) > 0;
     const sesiones = await tx.objectStore('sesiones').index('por-grupo').count(id);
-    if (!existe || sesiones > 0) {
+    const enCurso = grupoYDiaDeSesionEnCurso(await enCursoAlmacen.get(CLAVE_DE_LA_SESION_EN_CURSO));
+    const esDeEsteGrupo = enCurso?.grupoId === id;
+    const esDeHoy = enCurso?.dia === diaEnCostaRica(ahora);
+    if (!existe || sesiones > 0 || (esDeEsteGrupo && esDeHoy)) {
       await tx.done;
-      return fallo(existe ? 'tiene-sesiones' : 'no-existe');
+      return fallo(!existe ? 'no-existe' : sesiones > 0 ? 'tiene-sesiones' : 'tiene-sesion-en-curso');
     }
+    if (esDeEsteGrupo) await enCursoAlmacen.delete(CLAVE_DE_LA_SESION_EN_CURSO);
     await grupos.delete(id);
     await tx.done;
     return exito(null);

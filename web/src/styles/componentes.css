@@ -191,3 +191,13 @@
   background: var(--error-fondo);
   color: var(--error-texto);
 }
+
+.boton-enlace {
+  min-height: var(--toque);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--enlace);
+  text-decoration: underline;
+  cursor: pointer;
+}

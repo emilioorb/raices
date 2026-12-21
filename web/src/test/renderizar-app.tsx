@@ -5,10 +5,13 @@ import { render } from '@testing-library/react';
 import { crearRouter } from '@/app/rutas';
 import { ProveedorDeBase } from '@/lib/almacen/contexto';
 
+import type { BaseRaices } from '@/lib/almacen/base';
+
 import { abrirBaseDePrueba } from './base-de-prueba';
 
-export async function renderizarApp(ruta = '/') {
+export async function renderizarApp(ruta = '/', sembrar?: (base: BaseRaices) => Promise<void>) {
   const base = await abrirBaseDePrueba();
+  await sembrar?.(base);
   const clienteDeConsultas = new QueryClient({
     defaultOptions: { queries: { retry: false, networkMode: 'always' }, mutations: { networkMode: 'always' } },
   });

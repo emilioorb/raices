@@ -6,13 +6,32 @@ import { clasificarError } from './errores';
 import { VERSION_DE_LA_BASE } from './esquema';
 
 describe('migraciones de IndexedDB', () => {
-  it('v0 → v1 crea los almacenes de grupos y sesiones con el índice por grupo', async () => {
+  it('v0 → v2 crea los almacenes y el índice por grupo', async () => {
     const base = await abrirBase(`migracion-${crypto.randomUUID()}`);
 
     expect(base.version).toBe(VERSION_DE_LA_BASE);
-    expect([...base.objectStoreNames].toSorted()).toEqual(['grupos', 'sesiones']);
+    expect([...base.objectStoreNames].toSorted()).toEqual(['grupos', 'sesion-en-curso', 'sesiones']);
     expect([...base.transaction('sesiones').store.indexNames]).toEqual(['por-grupo']);
     base.close();
+  });
+
+  it('RF-12, criterio 3: v1 → v2 conserva los grupos y agrega la sesión en curso', async () => {
+    const nombre = `v1-${crypto.randomUUID()}`;
+    const v1 = await openDB(nombre, 1, {
+      upgrade(base) {
+        base.createObjectStore('grupos', { keyPath: 'id' });
+        base.createObjectStore('sesiones', { keyPath: 'id' }).createIndex('por-grupo', 'grupoId');
+      },
+    });
+    await v1.put('grupos', { id: 'g1', nombre: 'Lunes', creadoEn: '2027-01-05T15:00:00.000Z' });
+    v1.close();
+
+    const v2 = await abrirBase(nombre);
+    expect(v2.version).toBe(2);
+    expect(await v2.get('grupos', 'g1')).toMatchObject({ nombre: 'Lunes' });
+    expect([...v2.transaction('sesiones').store.indexNames]).toEqual(['por-grupo']);
+    expect(await v2.count('sesion-en-curso')).toBe(0);
+    v2.close();
   });
 
   it('volver a abrir la misma versión conserva lo guardado', async () => {

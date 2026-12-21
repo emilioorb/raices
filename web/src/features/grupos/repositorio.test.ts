@@ -6,6 +6,8 @@ import { abrirBaseDePrueba } from '@/test/base-de-prueba';
 
 import { crearGrupo, listarGrupos, quitarGrupo, renombrarGrupo } from './repositorio';
 
+const HOY = new Date('2027-01-05T15:30:00.000Z');
+
 let base: BaseRaices;
 
 beforeEach(async () => {
@@ -61,16 +63,16 @@ describe('repositorio de grupos', () => {
     const creado = await crearGrupo(base, 'Lunes');
     if (!creado.ok) throw new Error(creado.error);
 
-    expect(await quitarGrupo(base, creado.valor.id)).toEqual({ ok: true, valor: null });
+    expect(await quitarGrupo(base, creado.valor.id, HOY)).toEqual({ ok: true, valor: null });
     expect(await nombres()).toEqual([]);
   });
 
   it('RF-01, criterio 6: no quita un grupo con sesiones (RN-11)', async () => {
     const creado = await crearGrupo(base, 'Lunes');
     if (!creado.ok) throw new Error(creado.error);
-    await base.put('sesiones', { id: 's1', grupoId: creado.valor.id, fecha: '2027-01-05' });
+    await base.put('sesiones', { id: 's1', grupoId: creado.valor.id, dia: '2027-01-05', dominio: 'baul', terminadaEn: '2027-01-05T16:00:00.000Z' });
 
-    expect(await quitarGrupo(base, creado.valor.id)).toEqual({ ok: false, error: 'tiene-sesiones' });
+    expect(await quitarGrupo(base, creado.valor.id, HOY)).toEqual({ ok: false, error: 'tiene-sesiones' });
     const lista = await listarGrupos(base);
     expect(lista.ok && lista.valor[0]?.sesiones).toBe(1);
   });
@@ -101,7 +103,7 @@ describe('repositorio de grupos', () => {
 
     expect(await crearGrupo(base, 'Lunes')).toEqual({ ok: false, error: 'base-cerrada' });
     expect(await listarGrupos(base)).toEqual({ ok: false, error: 'base-cerrada' });
-    expect(await quitarGrupo(base, 'x')).toEqual({ ok: false, error: 'base-cerrada' });
+    expect(await quitarGrupo(base, 'x', HOY)).toEqual({ ok: false, error: 'base-cerrada' });
   });
 
   it('dos grupos creados en el mismo instante quedan en un orden estable', async () => {
@@ -110,5 +112,31 @@ describe('repositorio de grupos', () => {
     await base.put('grupos', { id: 'a', nombre: 'Primero', creadoEn });
 
     expect(await nombres()).toEqual(['Primero', 'Segundo']);
+  });
+
+  it('no quita un grupo con una sesión empezada (RN-11)', async () => {
+    const creado = await crearGrupo(base, 'Lunes');
+    if (!creado.ok) throw new Error(creado.error);
+    await base.put(
+      'sesion-en-curso',
+      { grupoId: creado.valor.id, dia: '2027-01-05', dominio: 'baul', bloque: 0, empezadaEn: '2027-01-05T15:00:00.000Z' },
+      'actual',
+    );
+
+    expect(await quitarGrupo(base, creado.valor.id, HOY)).toEqual({ ok: false, error: 'tiene-sesion-en-curso' });
+    expect(await nombres()).toEqual(['Lunes']);
+  });
+
+  it('una sesión empezada otro día ya no impide quitar el grupo, y se borra con él', async () => {
+    const creado = await crearGrupo(base, 'Lunes');
+    if (!creado.ok) throw new Error(creado.error);
+    await base.put(
+      'sesion-en-curso',
+      { grupoId: creado.valor.id, dia: '2027-01-04', dominio: 'baul', bloque: 0, empezadaEn: '2027-01-04T15:00:00.000Z' },
+      'actual',
+    );
+
+    expect(await quitarGrupo(base, creado.valor.id, HOY)).toEqual({ ok: true, valor: null });
+    expect(await base.count('sesion-en-curso')).toBe(0);
   });
 });

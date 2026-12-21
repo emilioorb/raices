@@ -1,5 +1,35 @@
 # Tareas
 
+## T3 · Sesión de hoy (cerrada)
+
+Meta: RF-01, criterios 1 a 5, con RN-01, RN-02 y RN-11. Quien conduce elige el grupo y empieza: el sistema arma la sesión con Bienvenida, Calentamiento, Actividad central y Cierre, y el dominio que le toca a ese grupo según su última sesión. Si cierra la app y vuelve el mismo día, se le ofrece seguir donde quedó.
+No es meta: el contenido de cada bloque, la proyección a pantalla completa ni la escalera (RF-02, RF-03, RF-13); el registro de asistencia (RF-09).
+Parada: `check:task` y `test:e2e` en verde; una prueba nombrada por criterio (`RF-01, criterio N`); migración v1 → v2 probada con datos de v1; revisión de zona roja de `web/src/lib/almacen/`.
+Evidencia: salida de los dos comandos y capturas de `verify` (Inicio con grupos para empezar, cada bloque, oferta de seguir).
+Escala: si la rotación por grupo pide un dato que el SRS no da, pare y avise.
+
+Decidido:
+
+- «Última sesión registrada» (RF-01 c2): al terminar una sesión se guarda con su fecha, grupo y dominio; RF-09 le suma asistentes y participación en el ciclo 2. Una sesión que no se termina no cuenta para la rotación.
+- La sesión en curso es una sola por dispositivo y vive en IndexedDB (store `sesion-en-curso`, migración v2). Solo se ofrece seguirla el mismo día, en hora de Costa Rica (RNF-11). Leerla no borra nada: la de otro día o la de un grupo quitado la reemplaza la siguiente que se empiece. Una vigente no se pisa: se sigue o se descarta.
+- Un grupo con una sesión empezada no se puede quitar, y terminar comprueba que el grupo siga existiendo (RN-11).
+
+Deuda anotada (revisión de zona roja):
+
+- Un grupo con una sesión guardada dañada no puede empezar otra hasta recuperar una copia (RF-15, ciclo 2). Es a propósito: no se inventa la rotación.
+- La rotación ordena por `terminadaEn`, la hora del dispositivo. Si el equipo pierde la hora, la rotación puede tomar una sesión vieja. Si pasa en el centro, guardar un número de secuencia por grupo.
+
+Hecho:
+
+- `features/sesion/`: rotación de dominios (RN-02) por grupo (RN-11), cuatro bloques (RN-01), sesión en curso con seguir, terminar y descartar, en Inicio y en `/sesion`.
+- Migración v1 → v2 (`sesion-en-curso`) probada con la forma real de v1; `lib/fecha.ts` con el día en hora de Costa Rica y su prueba de medianoche.
+- Revisión de zona roja con contexto nuevo (un obligatorio: sesión guardada de un grupo quitado) y `security-auditor` (0 críticos, 0 altos): corregidos el obligatorio, los opcionales 2 a 5, 7, 8, 10 a 12 y los cuatro bajos, cada uno con su prueba. El vigilante de red (RNF-04) corre ahora en todos los E2E.
+- `check:task` en verde y `test:e2e` en verde; `verify` con 16 capturas en `tmp/verify/` (Inicio para empezar, los cuatro bloques, la oferta de seguir sin conexión, la confirmación y la sesión terminada) en 1920 × 1080 y 360 × 740, sin peticiones fuera del origen.
+
+Sigue:
+
+- T4: CSP y cabeceras de seguridad (hallazgo medio de `security-auditor`): CSP estricta solo en el build, HSTS, `nosniff`, `Referrer-Policy`, `Permissions-Policy` que deje `fullscreen` y `window-management`, y un E2E que las lea. Antes de RF-09 y RF-15.
+
 ## T2 · Grupos (cerrada)
 
 Meta: RF-01, criterio 6, y RN-11. Al abrir la app por primera vez se pide crear el primer grupo; después se pueden crear los grupos que se quiera, cambiarles el nombre y quitar uno sin sesiones. Entran IndexedDB con idb (ADR-0003), el router (ADR-0004) y el aviso de versión nueva (ADR-0005).

@@ -11,8 +11,9 @@ export interface Grupo {
 
 export type ErrorDeNombre = 'vacio' | 'muy-largo' | 'repetido';
 
+/* Sin caracteres de formato invisibles (U+200B, U+202E…): dos nombres que se ven iguales serían distintos. */
 export function normalizarNombre(nombre: string): string {
-  return nombre.trim().replace(/\s+/g, ' ');
+  return nombre.normalize('NFC').replace(/\p{Cf}/gu, '').trim().replace(/\s+/g, ' ');
 }
 
 function mismoNombre(a: string, b: string): boolean {
