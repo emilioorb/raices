@@ -1,5 +1,14 @@
-/web/src/features/registro/            @emilioorb
-/web/src/features/copia-de-seguridad/  @emilioorb
-/web/src/lib/                          @emilioorb
-/web/vite.config.ts                    @emilioorb
-/.github/                              @emilioorb
+# Rutas rojas de docs/zonas.md: piden la revisión de la persona responsable.
+/web/src/features/registro/ @emilioorb
+/web/src/features/copia-de-seguridad/ @emilioorb
+/web/src/features/puente-a-casa/ @emilioorb
+/web/src/features/informe/ @emilioorb
+/web/src/lib/ @emilioorb
+/web/vite.config.ts @emilioorb
+/web/index.html @emilioorb
+/package.json @emilioorb
+/web/package.json @emilioorb
+/package-lock.json @emilioorb
+/.npmrc @emilioorb
+/.github/ @emilioorb
+/.claude/ @emilioorb
