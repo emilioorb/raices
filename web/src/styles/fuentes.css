@@ -1,0 +1,17 @@
+/* Bitter, OFL-1.1, de @fontsource/bitter. «block» para que frente al grupo nunca se vea una letra de reemplazo (DESIGN.md, «Tipografía»). */
+
+@font-face {
+  font-family: 'Bitter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('@fontsource/bitter/files/bitter-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Bitter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url('@fontsource/bitter/files/bitter-latin-700-normal.woff2') format('woff2');
+}

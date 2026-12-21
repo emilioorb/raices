@@ -1,0 +1,68 @@
+/* Tokens semánticos de Raíces (DESIGN.md, «Color»). Solo apuntan a la paleta de marca.css.
+   light-dark() toma el color según color-scheme: sigue al sistema, salvo que data-theme lo fije. */
+
+:root {
+  color-scheme: light dark;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+:root {
+  --ui-fondo: light-dark(#ffffff, var(--bi-neutral-950));
+  --ui-superficie: light-dark(var(--bi-neutral-50), var(--bi-neutral-900));
+  --ui-texto: light-dark(var(--bi-neutral-900), var(--bi-neutral-100));
+  --ui-texto-secundario: light-dark(var(--bi-neutral-600), var(--bi-neutral-400));
+  --ui-borde-campo: var(--bi-neutral-500);
+  --ui-borde: light-dark(var(--bi-neutral-200), var(--bi-neutral-700));
+  --ui-borde-tarjeta: light-dark(var(--bi-neutral-300), var(--bi-neutral-700));
+  --primario: light-dark(var(--bi-primary-900), var(--bi-primary-500));
+  --sobre-primario: light-dark(#ffffff, var(--bi-neutral-950));
+  --enlace: light-dark(var(--bi-accent-700), var(--bi-accent-400));
+  --acento: light-dark(var(--bi-accent-600), var(--bi-accent-500));
+  --sobre-acento: light-dark(#ffffff, var(--bi-neutral-950));
+  --foco: light-dark(var(--bi-primary-900), var(--bi-primary-500));
+  --exito: light-dark(var(--bi-success-700), var(--bi-success-400));
+  --aviso: light-dark(var(--bi-warning-700), var(--bi-warning-400));
+  --error: light-dark(var(--bi-danger-700), var(--bi-danger-400));
+  --exito-fondo: var(--bi-success-50);
+  --exito-texto: var(--bi-success-800);
+  --aviso-fondo: var(--bi-warning-50);
+  --aviso-texto: var(--bi-warning-800);
+  --error-fondo: var(--bi-danger-50);
+  --error-texto: var(--bi-danger-800);
+
+  --proj-fondo: var(--bi-neutral-50);
+  --proj-texto: var(--bi-neutral-900);
+  --proj-pregunta: var(--bi-primary-900);
+  --proj-clave: var(--bi-accent-800);
+  --proj-secundario: var(--bi-neutral-600);
+  --proj-tilde: var(--bi-accent-500);
+
+  --fuente: 'Bitter', Rockwell, Georgia, serif;
+
+  --radio-sm: 4px;
+  --radio-md: 8px;
+  --toque: 48px;
+  --control-sesion: 64px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-press: 100ms;
+  --dur-fast: 150ms;
+  --dur-base: 200ms;
+  --dur-pantalla: 240ms;
+}
+
+/* «Salón oscuro»: lo elige quien conduce y no sigue al sistema (DESIGN.md, «Proyección»). */
+[data-salon='oscuro'] {
+  --proj-fondo: var(--bi-neutral-950);
+  --proj-texto: var(--bi-neutral-100);
+  --proj-pregunta: var(--bi-primary-300);
+  --proj-clave: var(--bi-accent-400);
+  --proj-secundario: var(--bi-neutral-400);
+}

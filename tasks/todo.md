@@ -1,6 +1,26 @@
 # Tareas
 
-## T0 · Estructura del repositorio (estado)
+## T1 · Base visual (cerrada)
+
+Meta: que la aplicación use la marca según DESIGN.md: tokens del kit A copiados a `web/src/`, tokens semánticos de Raíces, Bitter empaquetada, la base CSS (foco, táctil, movimiento reducido, temas claro y oscuro) y la pantalla de Inicio con el logo.
+No es meta: ninguna funcionalidad del SRS (grupos, sesión, IndexedDB, router); eso va en T2 en adelante.
+Parada: `check:task` y `test:e2e` en verde, con axe sin violaciones en tema claro y oscuro, y sin scroll horizontal de 360 a 1920 px.
+Evidencia: la salida de los dos comandos y capturas de Inicio en 360, 1366 × 657 y 1920 × 1080.
+Escala: si una fuente o un token no llega al contraste de DESIGN.md, pare y avise.
+
+Decidido:
+
+- Bitter con `@fontsource/bitter` 5.3.1 (OFL-1.1): se usan sus woff2 latinos de 400 y 700 con un `@font-face` propio, para fijar `font-display: block` (DESIGN.md, «Tipografía»). Caprasimo no se empaqueta: el logo del kit ya viene en trazos.
+- Temas con `light-dark()` y `color-scheme`: cada token se escribe una vez; sigue al sistema salvo que `data-theme` lo fije. La proyección tiene su propio «Salón oscuro» con `data-salon`.
+
+Hecho:
+
+- `web/src/styles/`: `marca.css` (copia del kit), `fuentes.css`, `tema.css` y `base.css`. Logo del kit en `web/src/assets/marca/`.
+- Inicio con el logo (claro y oscuro) y la frase de RN-08.
+- E2E: axe en claro y oscuro, sin scroll horizontal en 8 tamaños de 360 a 2560 px, Bitter cargada y ninguna petición fuera del origen. `check:task` en verde y `test:e2e` 15 de 15 en verde (tv-chrome, tv-edge, conduce-360).
+- Capturas en 360 × 640, 1366 × 657 y 1920 × 1080, claro y oscuro, revisadas.
+
+## T0 · Estructura del repositorio (cerrada)
 
 Meta: dejar el repositorio con la estructura, los documentos y la configuración que piden los estándares EST, AGE, REV, DEP e IAS de Arclo.
 No es meta: escribir funcionalidades del SRS, elegir la librería de IndexedDB ni el hosting.
