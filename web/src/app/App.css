@@ -1,19 +1,11 @@
 .inicio {
-  display: grid;
-  gap: 24px;
-  align-content: center;
   justify-items: center;
-  width: 100%;
-  max-width: 1440px;
-  min-height: 100dvh;
-  margin-inline: auto;
-  padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right))
-    max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+  max-width: 640px;
   text-align: center;
 }
 
 .inicio__marca img {
-  width: min(480px, 80vw);
+  width: min(360px, 70vw);
   height: auto;
 }
 
@@ -21,4 +13,8 @@
   max-width: 36ch;
   color: var(--ui-texto-secundario);
   font-size: 1.375rem;
+}
+
+.inicio > .tarjeta {
+  width: 100%;
 }
