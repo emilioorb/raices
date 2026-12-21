@@ -1,20 +1,28 @@
-import logo from '@/assets/marca/logo.svg';
-import logoOscuro from '@/assets/marca/logo-oscuro.svg';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { RouterProvider } from '@tanstack/react-router';
+import { useState } from 'react';
+
+import { obtenerBase } from '@/lib/almacen/base';
+import { ProveedorDeBase } from '@/lib/almacen/contexto';
+
+import { ProveedorDeActualizacion } from './actualizacion/ProveedorDeActualizacion';
+import { crearRouter } from './rutas';
 
 import './App.css';
 
 export function App() {
+  const [clienteDeConsultas] = useState(
+    () => new QueryClient({ defaultOptions: { queries: { networkMode: 'always' }, mutations: { networkMode: 'always' } } }),
+  );
+  const [router] = useState(() => crearRouter());
+
   return (
-    <main className="inicio">
-      <h1 className="inicio__marca">
-        <picture>
-          <source srcSet={logoOscuro} media="(prefers-color-scheme: dark)" />
-          <img src={logo} alt="Raíces" width={629} height={313} />
-        </picture>
-      </h1>
-      <p className="inicio__descripcion">
-        Programa de estimulación cognitiva inspirado en los principios de la CST.
-      </p>
-    </main>
+    <ProveedorDeActualizacion>
+      <QueryClientProvider client={clienteDeConsultas}>
+        <ProveedorDeBase obtener={obtenerBase}>
+          <RouterProvider router={router} />
+        </ProveedorDeBase>
+      </QueryClientProvider>
+    </ProveedorDeActualizacion>
   );
 }

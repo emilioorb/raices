@@ -1,5 +1,33 @@
 # Tareas
 
+## T2 · Grupos (cerrada)
+
+Meta: RF-01, criterio 6, y RN-11. Al abrir la app por primera vez se pide crear el primer grupo; después se pueden crear los grupos que se quiera, cambiarles el nombre y quitar uno sin sesiones. Entran IndexedDB con idb (ADR-0003), el router (ADR-0004) y el aviso de versión nueva (ADR-0005).
+No es meta: alias, sesiones, registro (llegan con RF-01 c1 a c5 y RF-09).
+Parada: `check:task` y `test:e2e` en verde; una prueba por cada parte del criterio que la nombre (`RF-01, criterio 6`); la migración v0 → v1 probada; revisión de la zona roja (`web/src/lib/`) con contexto nuevo.
+Evidencia: salida de los dos comandos y capturas de `verify` (Inicio sin grupos, lista de grupos, error al guardar vacío).
+Escala: si idb, el router o el aviso de versión no se comportan como dicen sus ADR, pare y avise.
+
+Decidido:
+
+- Dependencias con al menos 7 días publicadas (la espera de DEP-4): idb 8.0.4, `@tanstack/react-router` 1.171.0, `@tanstack/react-query` 5.108.7 (lecturas de IndexedDB con caché e invalidación, REA-6; la misma librería que los otros proyectos de Arclo) y, para pruebas, `fake-indexeddb` 6.2.9 (ADR-0003, «Consecuencias»).
+- Errores esperados de IndexedDB (`QuotaExceededError`, base cerrada o de versión futura) como resultado tipado con `enElAlmacen`; lo leído se valida como `unknown` antes de usarse, también al crear y renombrar.
+- Migraciones en `web/src/lib/almacen/migraciones.ts`, una función por versión; REVIEW.md marca como Importante una migración que borre o vacíe un almacén.
+- `onNeedReload` recarga siempre: todavía no hay sesiones. La regla «no recargar con sesión en curso» y el aviso por `BroadcastChannel` entran con RF-01 c4 y la ventana de quien conduce (RF-06 c5).
+
+Hecho:
+
+- Capa de datos: `web/src/lib/almacen/` (base con singleton que no guarda rechazos, avisos de cierre con `blocked`, `blocking` y `terminated`, migración v0 → v1, persistencia).
+- `features/grupos/`: Inicio pide el primer grupo; la pantalla Grupos crea, renombra y quita (solo sin sesiones, RN-11).
+- Rutas con TanStack Router (`/` y `/grupos`) y aviso de versión nueva en Inicio (ADR-0005).
+- Revisión de zona roja con contexto nuevo: dos obligatorios (excepciones perdidas, lecturas sin validar) y los opcionales 3 a 5, 7 y 8 corregidos con su prueba.
+- `check:task` en verde (30 pruebas unitarias) y `test:e2e` 27 de 27 en verde.
+- `verify`: capturas en `tmp/verify/` de Inicio sin grupos, error al guardar vacío, Inicio con grupo, lista de grupos, confirmación de quitar y Grupos sin conexión, en 1920 × 1080 y 360 × 740; ninguna petición fuera del origen.
+
+Pendiente:
+
+- Las tres pruebas E2E de actualización de ADR-0005 piden dos builds distintos del service worker: entran con la ventana de quien conduce. Después se aceptan los ADR-0003 a 0005.
+
 ## T1 · Base visual (cerrada)
 
 Meta: que la aplicación use la marca según DESIGN.md: tokens del kit A copiados a `web/src/`, tokens semánticos de Raíces, Bitter empaquetada, la base CSS (foco, táctil, movimiento reducido, temas claro y oscuro) y la pantalla de Inicio con el logo.
