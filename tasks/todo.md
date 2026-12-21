@@ -1,5 +1,26 @@
 # Tareas
 
+## T5 · Proyección a pantalla completa (cerrada)
+
+Meta: RF-02, criterios 1, 3 y 4, en modo de una pantalla, con el lienzo de DESIGN.md («Proyección», «Pantalla completa», «Teclado, control remoto y clicker»).
+No es meta: el criterio 2 (foto, palabra clave y pregunta) llega con el contenido de RF-13; el modo de dos pantallas y las notas sobre la proyección, con RF-06 c5 y c6.
+Parada: `check:task` y `test:e2e` en verde; una prueba nombrada por criterio; el lienzo sin scroll en los tamaños de proyección de DESIGN.md.
+Evidencia: salida de los dos comandos y capturas de `verify` de la proyección en 1920 × 1080, 1280 × 800 (16:10), 1024 × 768 (4:3) y 800 × 600, y del aviso «Pulse F11 para ampliar».
+Escala: si la pantalla completa no se puede probar en Playwright, pare y avise.
+
+Decidido:
+
+- La pantalla completa se pide sobre el documento dentro del mismo clic y la proyección es una capa fija; cambiar de bloque no recarga ni navega, así no se sale de pantalla completa.
+- Mientras se proyecta, se avanza con teclado o clicker. Los botones de la sesión vuelven al salir con Esc; en una pantalla táctil, quedan en la capa de notas de RF-06 c6.
+
+Hecho:
+
+- `lib/pantalla-completa.ts` (pedir, salir y saber si hay pantalla completa, también en navegadores sin la API) y `features/sesion/proyeccion/`: lienzo de 1920 × 1080 escalado con `--u`, zona segura del 5 %, tilde y bloque a 96 px; teclas de DESIGN.md (B, «.» y F5 no mueven nada; Espacio y Enter no avanzan sobre un control).
+- «Proyectar» en la sesión; si el navegador no deja ampliar, la proyección sigue en la ventana con «Pulse F11 para ampliar»; al salir con Esc, «Volver a pantalla completa» recibe el foco.
+- Pruebas nombradas por criterio: RF-02 c1 (E2E con pantalla completa real en Chrome y Edge), c3 (unitaria y E2E) y c4 (unitaria y E2E); el lienzo 16:9, entero y sin scroll en los nueve tamaños de proyección.
+- `/code-review` del diff (zona amarilla): cuatro hallazgos, todos corregidos con su prueba. El foco vive en la capa y no en un botón (Espacio y Enter del clicker avanzan, no cierran ni reabren); la capa va en un portal y deja inerte el resto de la página, y sale de pantalla completa al desmontarse; una guarda síncrona impide que el rebote de un clicker se salte un bloque.
+- `check:task` en verde (80 unitarias) y `test:e2e` 60 de 60. `verify`: capturas 9 a 11 en `tmp/verify/` (proyección en 1920 × 1080, 1280 × 800, 1024 × 768 y 800 × 600; aviso F11 en 1920 × 1080 y 360 × 740; «Volver a pantalla completa»), sin peticiones fuera del origen.
+
 ## T4 · CSP y cabeceras de seguridad (cerrada)
 
 Meta: el hallazgo medio de `security-auditor` en T3. CSP estricta (`'self'`), HSTS, `nosniff`, `Referrer-Policy`, `COOP` y `Permissions-Policy` que deje `fullscreen` y `window-management` a la propia app (RNF-04, RNF-05, ARCHITECTURE.md).

@@ -1,0 +1,81 @@
+/* DESIGN.md, «Proyección»: lienzo de 1920 × 1080 escalado entero por --u, zona segura del 5 %, sin scroll. */
+
+.proyeccion {
+  --u: min(100vw / 1920, 100dvh / 1080);
+
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--proj-fondo);
+  color: var(--proj-texto);
+  font-family: var(--fuente);
+}
+
+.proyeccion__lienzo {
+  position: relative;
+  width: calc(1920 * var(--u));
+  height: calc(1080 * var(--u));
+  overflow: hidden;
+}
+
+.proyeccion__segura {
+  position: absolute;
+  inset: calc(54 * var(--u)) calc(96 * var(--u));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(24 * var(--u));
+}
+
+.proyeccion__tilde {
+  width: calc(96 * var(--u));
+  height: calc(12 * var(--u));
+  background: var(--proj-tilde);
+}
+
+.proyeccion__titulo {
+  margin: 0;
+  color: var(--proj-pregunta);
+  font-size: calc(96 * var(--u));
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+.proyeccion__barra {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  border-top: 1px solid var(--ui-borde);
+  background: var(--ui-fondo);
+  color: var(--ui-texto);
+  font-size: 1.125rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .proyeccion__titulo {
+    animation: proyeccion-aparece var(--dur-pantalla) var(--ease-out);
+  }
+}
+
+@keyframes proyeccion-aparece {
+  from {
+    opacity: 0;
+  }
+}
+
+/* La capa recibe el foco para que el clicker no pulse botones; no es un control y no lleva anillo. */
+.proyeccion:focus {
+  outline: none;
+}
+
+.proyeccion :focus-visible {
+  outline-width: 6px;
+}

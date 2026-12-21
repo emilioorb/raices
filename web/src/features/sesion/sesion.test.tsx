@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 
@@ -10,6 +10,13 @@ function conGrupos(...nombres: string[]) {
       await base.put('grupos', { id: nombre, nombre, creadoEn: new Date().toISOString() });
     }
   });
+}
+
+function dentroDeAlgoInerte(elemento: HTMLElement): boolean {
+  for (let actual: HTMLElement | null = elemento; actual !== null; actual = actual.parentElement) {
+    if (actual.inert) return true;
+  }
+  return false;
 }
 
 describe('Sesión de hoy en pantalla', () => {
@@ -95,5 +102,68 @@ describe('Sesión de hoy en pantalla', () => {
     await router.navigate({ to: '/' });
     await usuario.click(await screen.findByRole('button', { name: 'Empezar sesión con Lunes' }));
     expect(await screen.findByText('Lunes, Baúl')).toBeInTheDocument();
+  });
+
+  it('RF-02, criterio 4: en la primera pantalla, retroceder deja la sesión donde está', async () => {
+    const usuario = userEvent.setup();
+    await conGrupos('Lunes');
+    await usuario.click(await screen.findByRole('button', { name: 'Empezar sesión con Lunes' }));
+    await screen.findByRole('heading', { level: 1, name: 'Bienvenida' });
+
+    await usuario.keyboard('{ArrowLeft}{PageUp}');
+    expect(screen.getByRole('heading', { level: 1, name: 'Bienvenida' })).toBeInTheDocument();
+
+    await usuario.keyboard('{PageDown}');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Calentamiento' })).toBeInTheDocument();
+  });
+
+  it('RF-02, criterio 3: si el navegador no permite la pantalla completa, la proyección sigue en la ventana con el aviso', async () => {
+    const usuario = userEvent.setup();
+    await conGrupos('Lunes');
+    await usuario.click(await screen.findByRole('button', { name: 'Empezar sesión con Lunes' }));
+
+    await usuario.click(await screen.findByRole('button', { name: 'Proyectar' }));
+
+    const proyeccion = await screen.findByRole('region', { name: 'Proyección' });
+    expect(within(proyeccion).getByText('Bienvenida')).toBeInTheDocument();
+    expect(await within(proyeccion).findByText('Este navegador no dejó ampliar la pantalla. Pulse F11 para ampliar.')).toBeInTheDocument();
+
+    await usuario.keyboard('{ArrowRight}');
+    expect(await within(proyeccion).findByText('Calentamiento')).toBeInTheDocument();
+
+    await usuario.click(within(proyeccion).getByRole('button', { name: 'Cerrar proyección' }));
+    expect(screen.queryByRole('region', { name: 'Proyección' })).not.toBeInTheDocument();
+  });
+
+  it('dos pulsaciones seguidas del clicker avanzan un solo bloque', async () => {
+    const usuario = userEvent.setup();
+    await conGrupos('Lunes');
+    await usuario.click(await screen.findByRole('button', { name: 'Empezar sesión con Lunes' }));
+    await screen.findByRole('heading', { level: 1, name: 'Bienvenida' });
+
+    fireEvent.keyDown(window, { key: 'PageDown' });
+    fireEvent.keyDown(window, { key: 'PageDown' });
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Calentamiento' })).toBeInTheDocument();
+    await new Promise((listo) => setTimeout(listo, 100));
+    expect(screen.getByRole('heading', { level: 1, name: 'Calentamiento' })).toBeInTheDocument();
+  });
+
+  it('al proyectar otra vez, Enter avanza y no cierra la proyección; la página de quien conduce queda inerte', async () => {
+    const usuario = userEvent.setup();
+    await conGrupos('Lunes');
+    await usuario.click(await screen.findByRole('button', { name: 'Empezar sesión con Lunes' }));
+    await usuario.click(await screen.findByRole('button', { name: 'Proyectar' }));
+    const primera = await screen.findByRole('region', { name: 'Proyección' });
+    await usuario.click(within(primera).getByRole('button', { name: 'Cerrar proyección' }));
+
+    await usuario.click(screen.getByRole('button', { name: 'Proyectar' }));
+    const proyeccion = await screen.findByRole('region', { name: 'Proyección' });
+    expect(proyeccion).toHaveFocus();
+    expect(dentroDeAlgoInerte(screen.getByRole('button', { name: 'Proyectar' }))).toBe(true);
+
+    await usuario.keyboard('{Enter}');
+    expect(await within(proyeccion).findByText('Calentamiento')).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Proyección' })).toBeInTheDocument();
   });
 });
